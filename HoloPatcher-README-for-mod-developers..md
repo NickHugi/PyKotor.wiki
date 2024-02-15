@@ -43,6 +43,7 @@ This will:
 - Modify offset dec 60 (hex 0x3C) of `script_to_modify.ncs` and overwrite that offset with the value of dec 65535 (hex 0xFFFF) i.e. the maximum possible value.
 In summary, HACKList writes unsigned WORDs (sized at two bytes) to offsets in the NCS specified by the ini.
  
-For more information on HoloPatcher's implementation, please see the following links:
-[pykotor.tslpatcher.reader](https://github.com/NickHugi/PyKotor/blob/e16485b023edb0678fad45afffe5b6ef6e5ba479/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L697)
-[pykotor.tslpatcher.mods.ncs](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/mods/ncs.py)
+### For more information on HoloPatcher's implementation, please see the following links:
+
+#### [pykotor.tslpatcher.reader](https://github.com/NickHugi/PyKotor/blob/e16485b023edb0678fad45afffe5b6ef6e5ba479/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L697)
+#### [pykotor.tslpatcher.mods.ncs](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/mods/ncs.py)
