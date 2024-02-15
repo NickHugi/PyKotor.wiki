@@ -19,6 +19,7 @@ StrRef0=2
 ```
 This will replace StrRef0 in dialog.tlk with StrRef2 from `tlk_modifications_file.tlk`.
 [See our tests](https://github.com/NickHugi/PyKotor/blob/e16485b023edb0678fad45afffe5b6ef6e5ba479/tests/tslpatcher/test_reader.py#L463) for more examples.
+Don't use the 'ignore' syntax or the 'range' syntax, these won't be documented or supported until further notice.
 
 ### HACKList (Editing NCS directly)
 This is a TSLPatcher feature that was [not documented in the TSLPatcher readme.](https://github.com/NickHugi/PyKotor/wiki/TSLPatcher's-Official-Readme). We can only guess why this is. The only known uses we know about are [Stoffe's HLFP mod](https://deadlystream.com/files/file/832-high-level-force-powers/) and some starwarsknights/lucasforums archives on waybackmachine pointing to files that are unavailable.
