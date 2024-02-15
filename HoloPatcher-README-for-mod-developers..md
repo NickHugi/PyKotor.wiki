@@ -16,8 +16,6 @@ ReplaceFile0=tlk_modifications_file.tlk
 
 [tlk_modifications_file.tlk]
 StrRef0=2
-StrRef1=3
-StrRef2=4
 ```
 This will replace StrRef0 in dialog.tlk with StrRef2 from `tlk_modifications_file.tlk`.
 [See our tests](https://github.com/NickHugi/PyKotor/blob/e16485b023edb0678fad45afffe5b6ef6e5ba479/tests/tslpatcher/test_reader.py#L463) for more examples.
