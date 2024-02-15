@@ -4,26 +4,22 @@
 
 ###### ChangeEdit v1.0.5b
 
-         - TSLPatcher v1.2.10b
-            - ChangeEdit v1.0.5b
-      - Last changed 2007-09-
-   - http://www.lucasforums.com/showthread.php?t=
-- 1. About TSLPatcher Table of Contents
-- 1.1 What can TSLPatcher help with?.......................................................................................................
-- 1.2. What can TSLPatcher NOT help with?.............................................................................................
-- 2. Setup Instructions...................................................................................................................................
-- 3. ChangeEdit..............................................................................................................................................
-- 3.1. Settings..................................................................................................................................................
-- 3.2. TLK Entries...........................................................................................................................................
-- 3.3. 2DA Files...............................................................................................................................................
-- 3.4. GFF Files.............................................................................................................................................
-- 3.5. Install Files..........................................................................................................................................
-- 3.6. Script Source.......................................................................................................................................
-- 3.7. Soundset files.....................................................................................................................................
-- 3.8. Setup List............................................................................................................................................
-- 4. Troubleshooting....................................................................................................................................
-- 5. Partial Change History........................................................................................................................
-- 6. Special Thanks.......................................................................................................................................
+- [1. About TSLPatcher](#1-about-tslpatcher-table-of-contents)
+  - [1.1 What can TSLPatcher help with?](#11-what-can-tslpatcher-help-with)
+  - [1.2 What can TSLPatcher NOT help with?](#12-what-can-tslpatcher-not-help-with)
+- [2. Setup Instructions](#2-setup-instructions)
+- [3. ChangeEdit](#3-changeedit)
+  - [3.1 Settings](#31-settings)
+  - [3.2 TLK Entries](#32-tlk-entries)
+  - [3.3 2DA Files](#33-2da-files)
+  - [3.4 GFF Files](#34-gff-files)
+  - [3.5 Install Files](#35-install-files)
+  - [3.6 Script Source](#36-script-source)
+  - [3.7 Soundset files](#37-soundset-files)
+  - [3.8 Setup List](#38-setup-list)
+- [4. Troubleshooting](#4-troubleshooting)
+- [5. Partial Change History](#5-partial-change-history)
+- [6. Special Thanks](#6-special-thanks)
 
 
 ## 1. About TSLPatcher Table of Contents
@@ -41,62 +37,61 @@ you can gain anything from using it with your Mod.
 
 A few things:
 
- It allows you to add new entries to the dialog.tlk file without distributing the whole 10 MB
+- It allows you to add new entries to the dialog.tlk file without distributing the whole 10 MB
 file.
 
- It allows you to add new lines to 2DA files that may already exist within the override folder,
+- It allows you to add new lines to 2DA files that may already exist within the override folder,
 allowing you to modify those files without making your mod incompatible with other mods
 that have modified the same file.
 
- It allows you to change values in existing cells in a 2DA file located in the override folder,
+- It allows you to change values in existing cells in a 2DA file located in the override folder,
 again ensuring compatibility with other mods that modify the same 2DA file. (As long as
 that mod does not modify that same cell, of course...)
 
- It allows you to add new columns to existing 2DA files in override, again helping to ensure
+- It allows you to add new columns to existing 2DA files in override, again helping to ensure
 compatibility with other mods using the same files.
 
- It allows you to modify the values of existing fields within GFF files located in the override
+- It allows you to modify the values of existing fields within GFF files located in the override
 folder. Aside from allowing compatibility with other Mods using the same file, it also
 allows you to update fields that refer to lines in a 2DA file to point to new lines the
 TSLPatcher has added dynamically.
 
- It allows you to keep StrRefs of the new entries the TSLPatcher has added in memory, and
+- It allows you to keep StrRefs of the new entries the TSLPatcher has added in memory, and
 insert those StrRefs into 2DA and GFF files as needed. For example, if you have added the
 name of a new force power to dialog.tlk, the TSLPatcher may memorize the StrRef the name
 string ended up as, and insert that value in the "name" column in spells.2da.
 
- It allows you to keep cell values from 2DA files as well as the line number of newly added
+- It allows you to keep cell values from 2DA files as well as the line number of newly added
 rows in memory, and insert those values into other 2DA files or GFF files. For example, if
 you add a new row to appearance.2da, the TSLPatcher may memorize the line number that
 row was added as, and insert that number as Appearance_type value in a Creature template
 (.UTC) file.
 
- It allows you to insert new fields into GFF-format files (UT*, DLG, JRL etc...) present in the
+- It allows you to insert new fields into GFF-format files (UT*, DLG, JRL etc...) present in the
 override folder and either assign the value directly or fetch it from a memorized _StrRef_ or
 2DA value. For example you could use it to insert new journal entries into a custom
 global.jrl file that another mod has already put in override.
 
- If used in combination with the _nwnnsscomp.exe_ utility (by _Edward T. Smith_ and KotORified
+- If used in combination with the _nwnnsscomp.exe_ utility (by _Edward T. Smith_ and KotORified
 by tk102) it can replace tokens placed within script source files with the proper memorized
 StrRef or 2DA values before compiling those scripts and putting the resulting NCS files in
 the user's Override folder.
 
 
-```
 For example it could be used to make the parameter to a ChangeObjectAppearance() script
 function call point to the correct line number of a row TSLPatcher has added to
 appearance.2da. Or it could be used to make sure the parameter to BarkString() is the correct
 StrRef of a dialog.tlk entry that has just been added.
-```
- It allows you to put other files it does not need to modify in the necessary folders within the
+
+- It allows you to put other files it does not need to modify in the necessary folders within the
 game folder. I.e. it could make sure that .MOD files go in the _Modules_ folder, .WAVs go in
 the proper _StreamVoice_ / _StreamSounds_ / _StreamMusic_ folder, other files get put in _Override_ etc.
 
- It allows you to modify GFF files that already exist in either the override folder or an ERF or
+- It allows you to modify GFF files that already exist in either the override folder or an ERF or
 RIM format archive file within the game folder or any of its sub-folders. You can also insert
 new GFF files into any such files.
 
- It allows you to insert recompiled NCS files into an ERF or RIM format archive file within
+- It allows you to insert recompiled NCS files into an ERF or RIM format archive file within
 the game folder or any of its sub-folders, or overwrite any NCS file with the same name
 already existing at the destination.
 
@@ -104,7 +99,7 @@ already existing at the destination.
 
 Among other things:
 
- It is not able to make two Mods that make changes to the same standard game script (NCS)
+- It is not able to make two Mods that make changes to the same standard game script (NCS)
 file. Due to the complex format and vast possibility of potential changes of script files, such
 files will have to be merged manually. Please include the NSS source code files with your
 mod to allow people to do this if necessary. When creating new scripts for your mod, you
@@ -112,105 +107,88 @@ should name them in a way (using a custom prefix or suffix in the resref filenam
 makes you reasonable certain others would not name their scripts the same way, to avoid
 this problem.
 
- It will currently not modify files that are present within sub-folders within the override
+- It will currently not modify files that are present within sub-folders within the override
 folder. This is by design to avoid ambiguity with the possibility of several copies of the same
 file being present in different sub-folders (or the user mistakenly placing the installer and
 associated files in a subfolder within the override folder). It will only look for files to modify
 directly in the override folder.
 
- It is currently unable to modify files inside BIF format files. Only files located in the
+- It is currently unable to modify files inside BIF format files. Only files located in the
 override folder and ERF or RIM format archive files can be modified.
 
 
-## 2. Setup Instructions...................................................................................................................................
+## 2. Setup Instructions
 
 To use the TSLPatcher as a mod installer, these steps should work for most situations:
 
-```
-2.1.Create a new folder for your Mod, name it whatever you like.
-```
-```
-2.2.Put the TSLPatcher.exe in this folder. You should rename it to something more intuitive so
+- Create a new folder for your Mod, name it whatever you like.
+
+- Put the TSLPatcher.exe in this folder. You should rename it to something more intuitive so
 people understand they should run it to install the mod.
-```
-```
-2.3.Create a folder inside your Mod folder named exactly tslpatchdata.
-```
-```
-2.4.Copy all the files that belong to your MOD into the tslpatchdata folder.
-```
-```
-2.5.Extract UNALTERED copies of any 2DA and standard game GFF format files you want the
+
+- Create a folder inside your Mod folder named exactly tslpatchdata.
+
+- Copy all the files that belong to your MOD into the tslpatchdata folder.
+
+- Extract UNALTERED copies of any 2DA and standard game GFF format files you want the
 TSLPatcher to work with. These files will be copied to override and then modified if the file
 did not already exist in the user's override folder. Put these files in the tslpatchdata folder.
-```
-```
-2.6.If your mod needs to use custom dialog.tlk entries, use TalkEd.exe to create a new TLK file.
+
+- If your mod needs to use custom dialog.tlk entries, use TalkEd.exe to create a new TLK file.
 Add your new entries to this file and name it exactly append.tlk.
-```
-```
+
 If you are using a non-English version of the game that has a dialogf.tlk file as well, create a
 new file with the feminine form of your strings as well and name it exactly appendf.tlk.
 (Note that appendf.tlk must have exactly the same number of entries as append.tlk. If a string
 has no specific feminine form, you must put the same text in both files.) Save your
 append.tlk (and, if applicable, appendf.tlk ) in the tslpatchdata folder.
-```
-```
+
 2.7.Use WordPad (that comes with Windows) to create an RTF format text file named exactly
 info.rtf. The contents of this file will be displayed in the text box in the main window when
 the TSLPatcher starts.
-```
-```
+
 You may put whatever you like in this file, but it can be useful to put either special
 installation instructions, if necessary, or the Read Me file here. Please use only basic
 formatting and standard fonts in the info.rtf file. Embedded images will not work. Save
 info.rtf in your tslpatchdata folder.
-```
-```
+
 2.8. If your mod needs to use the script compile functionality, copy nwnnsscomp.exe and
 nwscript.nss into the tslpatchdata folder. Also copy the NSS script files you intend to use
 with it, and all include files those scripts use, into the tslpatchdata folder.
-```
-```
+
 2.9.Start ChangeEdit.exe to configure what the TSLPatcher should do with your files. See section
 3 below for more information about ChangeEdit. Create a new configuration file in
 ChangeEdit and name it exactly changes.ini , and save it inside the tslpatchdata folder.
-```
-```
+
 This file will contain all the work instructions for the TSLPatcher, telling it what to do with
 your files. Unless you really know what you are doing you should use ChangeEdit to create
 and modify this file, though it is a plain text file you can open and edit with Notepad as
 well if you wish.
-```
-```
+
 2.10.Last but not Least: Test that your installer works as you intended before you release your
 mod! If you don't want to risk ruining your install, you can create a fake install location by
 creating a new folder and copying the dialog.tlk file into this folder, and create an override
 folder next to it. Copy any modified files you want to use for testing into this " override "
 folder.
-```
 
-```
 The TSLPatcher only checks for the existence of dialog.tlk in the folder selected for
 installation to ensure that it is a "valid" install location. As such you should be able to install
 your mod into this new folder. Carefully examine the resulting files in this fake override
 folder to make sure everything has ended up as you intended. It is easy to make mistakes,
 and this way you save both yourself and the users of your MOD some headache later on. :)
-```
+
 **Advanced** : _TSLPatcher.exe_ accepts two **optional** command line parameters. If present, the
 first parameter must be the name of an INI file with TSLPatcher settings that
 will be used instead of _changes.ini_. The second parameter must be the name of
 an RTF file that will be used instead of _info.rtf_.
 
-```
 This can be used to create shortcuts or batch files for several different install
 options for the same mod, where each shortcut defines a different INI file as
 parameter that will be used for installation. To allow users to pick between
 different install options within the TSLPatcher application it is recommended
 to use the Setup List/Namespaces.ini configuration instead.
-```
 
-## 3. ChangeEdit..............................................................................................................................................
+## 3. ChangeEdit
 
 _ChangeEdit_ is a helper application made to make it a bit easier to configure what the TSLPatcher
 should do with your Mod files. While it will hardly win any awards for user friendliness, it
@@ -227,7 +205,7 @@ To Create a new c _hanges.ini_ file, select "New..." from the File menu. The tre
 panel should now update to show 6 different sections. Click on the section you want to modify
 to switch the right panel to that view.
 
-**Note** : Whenever there is a button with a blue circle with a white "i" inside, clicking that
+**Note**: Whenever there is a button with a blue circle with a white "i" inside, clicking that
 button will display (hopefully) useful information about that feature in ChangeEdit.
 
 **Important:** Keep in mind as you read on that all files and modifiers are processed in the
@@ -238,7 +216,7 @@ things are added becomes important.
 
 The different sections are:
 
-## 3.1. Settings..................................................................................................................................................
+## 3.1. Settings
 
 This section allows you to configure how the TSLPatcher should behave in general terms. There
 are nine fields here you may edit to customize it to your liking:
@@ -332,7 +310,7 @@ GFF sections to assign the resulting _StrRef_ value for this entry to a 2DA cell
 file.)
 
 
-## 3.3. 2DA Files...............................................................................................................................................
+## 3.3. 2DA Files
 
 This section is where you list all the 2DA files the TSLPatcher should modify, and what
 changes it should do to them. To add a file to modify, Select the _2DA Files_ section in the tree
@@ -595,7 +573,7 @@ the line number. This will save the value of that line in the new column in the 
 token, which can then be assigned to cells in other 2DA files, or fields in GFF files.
 
 
-## 3.4. GFF Files.............................................................................................................................................
+## 3.4. GFF Files
 
 GFF is a file format used for a variety of different file types in the game, such at UT* templates,
 DLG dialog files, the _global.jrl_ Journal entry file, just to mention a few.
@@ -616,10 +594,10 @@ _Replace check box_.
 The _Destination box_ (new in v1.2.5) allows you to determine where the GFF file is located (if
 modifying existing files) or should be saved (if adding new files). There are two options here:
 
-1) If the _Destination box_ is empty or set to “ _override”_ (without the quotation marks), the files will
+1. If the _Destination box_ is empty or set to “ _override”_ (without the quotation marks), the files will
 be modified and/or placed in the override folder as before.
 
-2) If the Destination box is set to the relative path (within the game folder) and name of an
+2. If the Destination box is set to the relative path (within the game folder) and name of an
 _ERF/MOD/RIM_ archive file, the modified _GFF_ file will be modified (if already existing) or
 inserted (if not already existing or the Replace setting is set) into this archive file instead of
 being placed in the _override_ folder.
@@ -661,28 +639,24 @@ entered, select it in the list and press the _down arrow_ icon.
 **Note:** A few complex field types requires a somewhat more arcane procedure to specify their
 value:
 
-```
 ExoLocString fields will require you to append a directive to what to edit at the end of
 the field label, since they are made up of one StrRef value and optionally one or several
 sub-strings. If your ExoLocString field has the label Comments, you would assign a new
 StrRef value to it by typing Comments(strref) in the GFF Field box. For the
 substrings you add lang followed by the language+gender ID number of the string, like:
 Comments(lang0) to modify the English localized string the Comments field.
-```
-```
+
 Orientation fields will require you to specify each part value separated by a pipe ("|")
 character. For example 0.05|1.2|0.0|10.0. Orientation fields are made up of 4
 decimal values.
-```
-```
+
 Position fields will require you to specify each coordinate value separated by a pipe
 ("|") character. For example 0.05|1.2|0.0. Position fields are made up of 3 (x,y,z)
 decimal values.
-```
-```
+
 STRUCT and LIST fields have no value, since they only contain other fields and carry
 no data themselves.
-```
+
 **Note:** In TSLPatcher v1.2.7b9 and onward it is possible to use the value stored in a
 2DAMEMORY# token as field path+name to modify a value. This can be useful in
 situations where you need to dynamically update fields that don't exist in the file
@@ -817,7 +791,7 @@ Modifiers it has created to make sure everything is in order, and insert any
 Tokens you wish to use for assigning dynamic values to fields.
 
 
-## 3.5. Install Files..........................................................................................................................................
+## 3.5. Install Files
 
 The Install Files section lets you configure the TSLPatcher to move files that it hasn't modified
 in any of the previous sections to their proper place. You can use it to help the user put files in
@@ -864,7 +838,7 @@ icon, or double-click the file in the list. It will then be loaded into the lowe
 edit it.
 
 
-## 3.6. Script Source.......................................................................................................................................
+## 3.6. Script Source
 
 This section allows you to specify a number of _NSS script source files_ that the TSLPatcher should
 process for any 2DAMEMORY# or StrRef# tokens, substitute the tokens with their stored value,
@@ -898,14 +872,13 @@ select it and press the _down arrow_ icon to edit an entry in the list.
 same folder as the script, but not added to the Script Source list **unless** you
 need the TSLPatcher to change anything in them.
 
-```
 If that is the case, those include files must be added to the Script list
 before the scripts they are used by, so they are processed before the using
 script is compiled. Include files are only processed for tokens, never compiled.
 Make sure your include files does not contain any main() or
 StartingConditional() functions, even ones commented out, or the TSLPatcher
 may try to compile them.
-```
+
 In the _NSS_ scripts themselves, wherever you want a value to be inserted, type in the name of
 the token to insert, enclosed in hash ("#") characters into the source code.
 
@@ -933,52 +906,45 @@ ship with an error in this file, which must be corrected prior to use.
 
 ## 3.7. Soundset files.....................................................................................................................................
 
-```
+
 This section allows you to modify sound entries in SSF format Soundset files, allowing you to
 set the StrRef of a SSF entry to a TLK entry you have added to append.tlk to be added to the
 user's dialog.tlk file.
-```
-```
+
+
 Either select Add SSF File... from the Modifiers menu, or right click on the Soundset files section
 in the tree view and choose Add SSF File... from the context menu. You will be asked for the
 name of the SSF file to modify. Specify a name, including the SSF extension and click the OK
 button to proceed.
-```
-```
+
 The right panel in the ChangeEdit window will now display a list of all sound entry modifiers
 you have added for this Soundset file. To add a modifier, select an Entry from the SSF Entry
 drop down menu below the grid, and type in either a StrRef# token, a 2DAMEMORY# token or a
 valid StrRef number in the StrRef input box below it. The drop down list of the StrRef box will list
 any StrRef# and 2DAMEMORY# tokens that have been assigned in this changes.ini file which you
 can choose from to save some typing.
-```
-```
+
 To save your modifier, click the red up-arrow icon and it will be added to the grid. To edit an
 existing modifier, either double click it in the grid, or select it in the grid and press the red
 down-arrow icon. To delete a modifier, select it in the grid and click the trashcan icon above the
 grid.
-```
-```
+
 Like with 2DA and GFF files, the TSLPatcher will check if a SSF file already exists in the override
 folder of the user and modify the existing file there if found. If you want it to always install and
 modify a fresh copy of the SSF file from the tslpatchdata folder, overwriting any existing SSF file
 with the same name in override , check the Replace file... check box near the bottom of the SSF
 panel.
-```
-```
+
 Note : The Unknown(#) sound entries are present in the SSF format, but I have been unable to
 determine what they are used for, or if they are just reserved and unused. If you figure
 out what any of those entries are for, please let me know.
-```
 
 ## 3.8. Setup List............................................................................................................................................
 
-```
 This section is not accessible from the Tree View since it is independent of a particular
 changes.ini file. This functionality is accessed from the Files menu. This functionality was added
 in TSLPatcher v1.2.7.
-```
-```
+
 Quick overview
 A Setup List is a way of providing more than one possible way of installing a Mod from the
 same Installer. It may for example be used to let the user choose to update a previously
@@ -987,56 +953,46 @@ to create multiple changes.ini and info.rtf files and present the user with a li
 they pick which set to use when TSLPatcher is launched. This is configured in a separate INI
 format file that must always be named namespaces.ini , and be located directly in the tslpatchdata
 folder.
-```
-```
+
 If the namespaces.ini file is present within the tslpatchdata folder a dialog box is shown when
 TSLPatcher (1.2.7 or later) is launched, presenting the user with a dropdown list of available
 installation options, and a short description of each. When the user has selected which Setup to
 use, the associated INI and RTF file are loaded and the main TSLPatcher window is shown like
 before. If the namespaces.ini file does not exist within the tslpatchdata folder, TSLPatcher will not
 show this dialog box and just go to the main window like it usually does.
-```
-```
+
 Configuration
 To configure a namespaces.ini file, launch ChangeEdit.exe and choose Setup Lists from the File
 menu. In this submenu you can choose to either create a new namespaces.ini file, or open an
 existing one for editing. If you create a new one, note that it must always be named exactly
 namespaces.ini for the TSLPatcher to read it. A new edit window will open.
-```
-```
+
 The list to the left lists all the different sets of Setup INI/RTF files present in the current
 namespaces.ini file. To edit an existing Setup, click it in the list, and its data will be loaded into
 the box on the right.
-```
-```
+
 To create a new Setup, click the New... icon above the list. You will be asked to specify an
 identifier label for your new Setup. Like with modifier labels in changes.ini , this identifier
 should be unique within the namespaces.ini file and only contain alphanumerical characters or
 underscores and no spaces. While it will never be displayed to the user, only used internally,
 you should pick something that helps you remember what the setup is.
-```
-```
+
 To edit the values of a selected or newly created Setup, use the input boxes in the panel to the
 right. The following fields are available:
-```
-```
+
 Config file name - This is the name of the INI file the TSLPatcher will look in for instructions
 on what to do. This is usually changes.ini, but you can specify another name here if you have
 more than one configuration file in the tslpatchdata folder.
-```
-```
+
 Info file name – This is the name of the RTF format document that will be displayed in the text
 area in the main TSLPatcher window, usually containing the ReadMe file or special installation
 instructions. This is usually info.rtf , but you can pick another name for your setup if you have
 several in the tslpatchdata folder.
-```
-```
+
 Data folder – This field is optional. If left blank the TSLPatcher will look for the two above
 named files, as well as any data files that are to be installed, within the tslpatchdata folder as
 usual. If this field is set to the name of a sub-folder created within the tslpatchdata folder,
 TSLPatcher expects the above named INI and RTF file, along with all data files that should be
-```
-
 installed, to be present within that folder instead of in the _tslpatchdata_ folder.
 
 **Name** – This is a descriptive name of this particular setup. This text will be displayed in the
@@ -1056,7 +1012,7 @@ sub-folders. You must use the custom version of _nwnnsscomp.exe_ , modified by
 tk102 for this purpose, or the compilation will not work.
 
 
-## 4. Troubleshooting....................................................................................................................................
+## 4. Troubleshooting
 
 Here are some problems that I have gotten a bunch of questions about, that I can remember at
 the moment. If there are other problems that might be worth addressing here, please let me
@@ -1115,13 +1071,17 @@ both TSLPatcher and ChangeEdit to fix this. INI config files already broken
 by this bug can be fixed manually by making sure all the text in following a
 lang# key is on the same line in the INI file, and then insert <#LF#> where a new
 line should be. E.g...
-lang0=The quick brown fox<#LF#><#LF#>jumps over the lazy dog!
+`lang0=The quick brown fox<#LF#><#LF#>jumps over the lazy dog!`
+
 ...would end up like this in the GFF substring after patching:
-The quick brown fox
 
 ```
+The quick brown fox
+
+
 jumps over the lazy dog
 ```
+
 **Change Log for Version 1.2.9b (REL):**
 2007-08-13 Changed behavior when adding new fields to a GFF field if a field with that
 label and data type already exist at that location in the GFF file. TSLPatcher will
@@ -1138,24 +1098,16 @@ was running a config from a namespaces list and the install destination was set
 to be read from the Registry.
 
 **Change Log for Version 1.2.8b8 (REL):**
-2006-12-02 Fixed two bugs that sneaked into the previous version that would cause the
-TSLPatcher to stop installation into games where the dialog.tlk file was write
-protected, and where installation would abort with an error when copying a
-2DA line and using a high() token to assign a new value to a column on the
-copied row.
+2006-12-02 Fixed two bugs that sneaked into the previous version that would cause the TSLPatcher to stop installation into games where the dialog.tlk file was write protected, and where installation would abort with an error when copying a 2DA line and using a high() token to assign a new value to a column on the copied row.
 
 **Change Log for Version 1.2.8b6 (REL):**
-2006-10-03 Fixed bug where the Backup folder might not yet have been created when
-backing up files from the Install List, after the list was moved to earlier in the
-install sequence.
+2006-10-03 Fixed bug where the Backup folder might not yet have been created when backing up files from the Install List, after the list was moved to earlier in the install sequence.
 
 ```
-Added a progress bar to the main TSLPatcher window to give the user a better
-idea of how far along the installation progress is when installing larger mods.
+Added a progress bar to the main TSLPatcher window to give the user a better idea of how far along the installation progress is when installing larger mods.
 ```
 ```
-Fixed word wrap bug when toggling the Configuration Summary display in
-the main TSLPatcher window.
+Fixed word wrap bug when toggling the Configuration Summary display in the main TSLPatcher window.
 ```
 
 ```
@@ -1216,95 +1168,79 @@ scripts with include files under some circumstances. Huge thanks to tk102 for
 taking time to do this fix.
 ```
 **Change Log for Version 1.2.8b2 (REL):**
-2006-08-23 Fixed bug in the RIM handler which prevented saved RIMs from being loaded
+2006-08-23 Fixed bug in the RIM handler which prevented saved RIMs from being loaded properly by the game (though KotorTool and ERFEdit could load them fine). Apparently there was an error in the RIM spec...
 
-
-```
-properly by the game (though KotorTool and ERFEdit could load them fine).
-Apparently there was an error in the RIM spec...
-```
 **Change Log for Version 1.2.8b1 (REL):**
-2006-08-09 Changed the _InstallList_ functionality to allow installing files into ERF/RIM
+2006-08-09
+- Changed the _InstallList_ functionality to allow installing files into ERF/RIM
 archives as well, and not just folders within the game folder. This destination is
 set the same as you set the folder, only specify a filename at the end of the
 relative path (from the game folder) as well. (E.g. Modules\904mal.rim)
 
-```
-Changed the InstallList, GFFList and CompileList to allow renaming files from
+- Changed the InstallList, GFFList and CompileList to allow renaming files from
 the source to install using the keys !SaveAs (to change the name the file is
 installed as) and !SourceFile (to specify another name than is listed for the file
 to copy.) These keys are added to the sections for the file they should affect.
 This is not yet added to ChangeEdit but must be added by hand in the INI file
 for now.
-```
-```
-Added a “configuration summary” button to the main TSLPatcher window,
+
+- Added a “configuration summary” button to the main TSLPatcher window,
 allowing the user to view a brief overview of which files the TSLPatcher is set
 up to modify, and other relevant info, before deciding whether to proceed with
 installation.
-```
-```
-Various fixes to bugs I discovered that slipped through the testing with the
+
+- Various fixes to bugs I discovered that slipped through the testing with the
 rather substantial changed made in version 1.2.8b0.
-```
+
 **Change Log for Version 1.2.8b0 (REL):**
-2006-08-06 Changed how the ERF/RIM insertion of GFF and NCS files work to make it a
+2006-08-06
+- Changed how the ERF/RIM insertion of GFF and NCS files work to make it a
 bit more useful. It'll now work directly with such files located in the game
 folder or any subfolders, and it will modify existing GFF files instead of
 overwriting unless the Replace setting is set.
 
-```
-Changed processing order for the InstallList to allow placing new
+- Changed processing order for the InstallList to allow placing new
 ERF/MOD/RIM files in their proper location before the GFF/Compile sections
 run so they can save any necessary modified files into those archive files. The
 different install phases now run in this order: TLK Appending, Install List,
 2DA changes, GFF Changes, Script compilation, SSF Editing.
-```
-```
-Extended the ERF insertion functionality to support RIM format files as well.
-```
+
+- Extended the ERF insertion functionality to support RIM format files as well.
+
 **Change Log for Version 1.2.7b9 (REL):**
-2006-07-23 Added new value keyword to the “Add GFF Field” sections. If “!FieldPath” is
+2006-07-23
+- Added new value keyword to the “Add GFF Field” sections. If “!FieldPath” is
 assigned to a 2DAMEMORY# token there, the full path+name of that field will be
 stored in the token.
 
-```
-Modified the “Modify GFF Field” section to allow using 2DAMEMORY#
+- Modified the “Modify GFF Field” section to allow using 2DAMEMORY#
 tokens as field keys. Unlike other sections, values cannot be assigned to a
 2DAMEMORY token here. Assigning a value to a 2DAMEMORY# token here
 will not store the value in the token, but rather insert it into the field whose
 path+name is stored in the token. This and the above change should allow
 inserting new branches into DLG files.
-```
-```
-Updated ChangeEdit's “New GFF Field” editor with a FieldPath token input
-```
 
-```
-box, and modified the “Modify GFF Field” panel list to show both Added and
-Modified fields and the ability to re-arrange them (since modifiers with tokens
-as keys must always come below the Add Field section in which they are set).
-```
+- Updated ChangeEdit's “New GFF Field” editor with a FieldPath token input box, and modified the “Modify GFF Field” panel list to show both Added and
+Modified fields and the ability to re-arrange them (since modifiers with tokens as keys must always come below the Add Field section in which they are set).
+
 **Change Log for Version 1.2.7b8 (Unreleased):**
-2006-07-20 The main TSLPatcher window now shows the installation path both when
-reading it from the registry and when then user has selected it.
+2006-07-20
+- The main TSLPatcher window now shows the installation path both when reading it from the registry and when then user has selected it.
 
-```
-Added a “!SourceFile” special key to all sections except TLK and 2DA, which
+- Added a “!SourceFile” special key to all sections except TLK and 2DA, which
 allows specifying the name of the file that should be used as a blueprint if it
 needs to be copied to the installation destination. The file will be renamed to
 the section name when being installed, this is just to allow different install
 options to coexist in the same folder which requires different versions of the
 same file to work with.
-```
-```
-Added Open dialog box buttons to allow selecting an INI and RTF file in the
+
+- Added Open dialog box buttons to allow selecting an INI and RTF file in the
 Setup List editor in ChangeEdit, instead of having to type the names in
 manually.
-```
+
 **Change Log for Version 1.2.7b7 (REL):**
-2006-07-08 Some improvements to the user interface of ChangeEdit. The
-“ExclusiveColumn” key now has a text box of its own and is not added to the
+2006-07-08
+- Some improvements to the user interface of ChangeEdit. The `ExclusiveColumn` key now has a text box of its own and is not added to the
 column list. Column labels are now loaded into the dropdown boxed in the
 Add/Copy 2da line editors automatically if the 2da file exists in the same folder
 as the _changes.ini_ file (usually _tslpatchdata_ ). Fixed TSLPatcher to display the
@@ -1314,85 +1250,106 @@ anywhere in a 2da modifier section, not just at the top, to eliminate a potentia
 source for errors.
 
 **Change Log for Version 1.2.7b5 (REL):**
-2006-05-28 Added option for the Patcher to look up the game folder locations in the
+2006-05-28
+- Added option for the Patcher to look up the game folder locations in the
 Registry instead of asking the user for the location. Two new keys under the
 [Settings] section determine if this is active. If LookupGameFolder is set to 1 the
 game paths will be looked up in the registry. If the LookupGameNumber key is set
 to 1 the path to _KotOR1_ will be looked up, if set to 2 _KotOR2:TSL_ will be used.
 
 **Change Log for Version 1.2.7b4 (REL):**
-2006-05-11 Fixed most problems related with multiple setups and processing and
+2006-05-11
+- Fixed most problems related with multiple setups and processing and
 recompiling scripts. Made changes to make the TSLPatcher work better with
 the custom version of _nwnnsscomp_ that tk102 kindly provided.
 
 **Change Log for Version 1.2.7b1 (REL):**
-2006-04-29 Added support for multiple configuration files and a somewhat user-friendly
+2006-04-29
+- Added support for multiple configuration files and a somewhat user-friendly
 interface to choose which set to use. This allows for creating mod installers
 with multiple installation options.
 
 **Change Log for Version 1.2.6b3 (REL):**
-2006-03-09 Added a section for modifying SSF soundset files to assign dynamic StrRef
+2006-03-09
+- Added a section for modifying SSF soundset files to assign dynamic StrRef
 values to its sound entries.
 
 
-2006-03-19 Fixed bug which caused script compilation to fail if the TSLPatcher was run on
+2006-03-19
+- Fixed bug which caused script compilation to fail if the TSLPatcher was run on
 a Windows 98 or Windows 2000 system.
 
-2006-03-25 Updated _ChangeEdit_ with a GFF Compare function and a button to copy
+2006-03-25
+- Updated _ChangeEdit_ with a GFF Compare function and a button to copy
 existing 2DA modifiers. Lots of varying interface improvements (I hope) have
 also been made in _ChangeEdit_ to make it less annoying to use.
 
 **Change Log for Version 1.2.5a (REL):**
-2006-02-03 Added primitive support for adding modified GFF files and recompiled NCS
+2006-02-03
+- Added primitive support for adding modified GFF files and recompiled NCS
 files to ERF archive files.
 
-2006-02-05 Fixed bug preventing compilation of scripts using include files.
+2006-02-05
+- Fixed bug preventing compilation of scripts using include files.
 
-2006-02-05 Modified CompileList functionality to allow TSLPatcher to modify include files
+2006-02-05
+- Modified CompileList functionality to allow TSLPatcher to modify include files
 and not just compilable scripts.
 
 **Change Log for Version 1.2a (REL):**
-2006-01-09 Updated Patcher to use the new GFF Class for all GFF operations.
+2006-01-09
+- Updated Patcher to use the new GFF Class for all GFF operations.
 
-2006-01-10 Added functionality for the Patcher to add new fields to GFF files.
+2006-01-10
+- Added functionality for the Patcher to add new fields to GFF files.
 
-2006-01-12 Added functionality for the Patcher process NSS files for tokens and
+2006-01-12
+- Added functionality for the Patcher process NSS files for tokens and
 compile them with NWNNSSComp.exe.
 
-2006-01-14 Added "ScriptCompilerFlags" key to "Settings" section of INI that allows
+2006-01-14
+- Added "ScriptCompilerFlags" key to "Settings" section of INI that allows
 setting of extra commandline parameters to nwnnsscomp.exe.
 
-2006-01-18 If the TypeID of a STRUCT added to a LIST is set to "ListIndex", that
+2006-01-18
+- If the TypeID of a STRUCT added to a LIST is set to "ListIndex", that
 will be substituted for the index in the LIST the STRUCT is about to be
 added as.
 
-2006-01-24 Changed InstallList behavior to create the specified folder path if it
+2006-01-24
+- Changed InstallList behavior to create the specified folder path if it
 does not already exist, instead of skipping that folder.
 
-2006-01-26 Added an optional "!ReplaceFile" key for GFF Modifier lists which will
+2006-01-26
+- Added an optional "!ReplaceFile" key for GFF Modifier lists which will
 make the file be overwritten rather than modified in place if it already
 exists in the override folder.
 
-2006-01-27 Made Patcher show nwnnsscomp.exe output in the progress log if the
+2006-01-27
+- Made Patcher show nwnnsscomp.exe output in the progress log if the
 LogLevel is set to 4 (Verbose) to help with debugging.
 
 **Change Log for Version 1.1.7 (REL):**
-2005-08-23 Added support for high() token when assigning a RowLabel to
+2005-08-23
+- Added support for high() token when assigning a RowLabel to
 a new line, not just a copied line like before.
 
-2005-08-23 Added a "Required" Key to the "Settings" section. When set to a
+2005-08-23
+- Added a "Required" Key to the "Settings" section. When set to a
 filename that file must exist in the override folder in order for
 the installer to proceed. If it does not exist, it will log an error
 message found in the "RequiredMsg" key.
 
 
 **Change Log for Version 1.1.6 (REL):**
-2005-07-31 Added fallback plaintext logging since it seems calling RTF a
+2005-07-31
+- Added fallback plaintext logging since it seems calling RTF a
 "standard" would be a mistake... Version incompatibilities++ :/
 Add a "PlaintextLog" key under "Settings" in the INI to use it.
 
 **Change Log for Version 1.1.2: (REL):**
-2005-06-07 Added "ExclusiveColumn" key to Add2daLine() and Copy2daLine()
+2005-06-07
+- Added "ExclusiveColumn" key to Add2daLine() and Copy2daLine()
 which allows skipping adding lines if a line with the same
 value in that specified column already exist in the 2DA file.
 
@@ -1423,7 +1380,7 @@ a ChangeRow modifier instead, updating the found matching line.
 game EXE files or the dialog.tlk file directly.
 
 
-## 6. Special Thanks.......................................................................................................................................
+## 6. Special Thanks
 
 A very big thanks to **tk102** (of the starwarsknights.com forums) for providing a modified
 version of the nwnnsscomp.exe script compiler (originally created by Edward T. Smith
