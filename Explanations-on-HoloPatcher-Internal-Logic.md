@@ -120,4 +120,8 @@ class OverrideType:
 
 source code @ [tslpatcher.mods.template](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/mods/template.py#L14)
 
-6. **Save the resource**: Save the resource to the KOTOR path on disk.
+6. **Save the resource**: Save the resource to the KOTOR path on disk. !DefaultDestination and !Destination and !Filename/!SaveAs configure this.
+
+7. **Cleanup post-processed scripts**: If `SaveProcessedScripts=0` or not available in the changes.ini, cleanup the temp folder created in the Final Validations.
+
+8. Calculate the total patches completed.
