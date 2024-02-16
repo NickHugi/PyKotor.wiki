@@ -8,11 +8,11 @@ source code @ [Tools/HoloPatcher/src](https://github.com/NickHugi/PyKotor/blob/m
 
 This is a simple GUI interface to HoloPatcher. What you'll find here:
 
-- Tools such as fix iOS case sensitivity and fix permissions
+- Tools such as [fix iOS case sensitivity](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Tools/HoloPatcher/src/__main__.py#L606) and [fix permissions](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Tools/HoloPatcher/src/__main__.py#L864)
 - top menu options (discord links, about, help, etc)
 - loading mod path/game paths into comboboxes
-- CLI parsing
-- other ui stuff
+- [CLI parsing](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Tools/HoloPatcher/src/__main__.py#L109)
+- other UI stuff
 
 The main purpose of this giant script is to run this function and ensure a streamlined user experience. All boils down to these two lines of code:
 
@@ -24,14 +24,14 @@ installer.install()
 ```
 
 Note:
-- When the `--install` option is passed, the `install()` call is executed in the same thread. When normal execution through the UI is used (a user presses 'install'), a new thread will be created. This is done for proper handling of stdout/stderr.
+- When the `--install` option is passed, the `install()` call is [executed in the same thread](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Tools/HoloPatcher/src/__main__.py#L383). When normal execution through the UI is used (i.e. a user presses 'install'), a [new thread will be created](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Tools/HoloPatcher/src/__main__.py#L1039). This is done for proper handling of stdout/stderr.
 - When the mod does not have a [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6), holopatcher creates one internally with a single '[changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48)' entry. This is how the top combobox works and why it'll always have an entry despite a mod not providing a [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6).
 
 # [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127)
 
 source code @ [pykotor.tslpatcher.reader](https://github.com/NickHugi/PyKotor/blob/master/Tools/HoloPatcher/src/__main__.py)
 
-the [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127) is responsible for parsing a [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) and accumulating the patches to execute. This happens immediately when the mod is loaded by the user or when swapping options in the namespaces comboboxes. As such, any errors/exceptions/crashes that happen in this code will *always* be before the patcher modifies game files.
+the [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127) is responsible for parsing a [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) and accumulating the patches to execute. This happens immediately when the mod is loaded by the user or when swapping options in the namespaces comboboxes. As such, any errors/exceptions/crashes that happen in reader code will *always* be before the patcher modifies game files.
 
 # Patcher
 
@@ -71,7 +71,7 @@ patches_list: list[PatcherModifications] = [
 ]
 ```
 
-The priority order has been changed for various reasons, mostly relating to useability. For example if a mod wanted to overwrite a whole dialog.tlk for some reason it makes sense that InstallList patch should run before TLKList. As for the compilelist vs hacklist discrepancy, it makes more sense that users would want to compile a script and then potentially edit the NCS.
+The priority order has been changed for various reasons, mostly relating to useability. For example, if a mod wanted to overwrite a whole dialog.tlk for some reason it makes sense that InstallList patch should run before TLKList. As for the compilelist vs hacklist discrepancy, it makes more sense that users would want to compile a script and then potentially edit the NCS.
 
 We doubt these priority order changes will affect the output of any mods. If you discover one, please report an issue.
 
@@ -80,7 +80,7 @@ We doubt these priority order changes will affect the output of any mods. If you
 - patcher will once again check if [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) is found on disk
 - patcher will validate the kotor directory matches the heuristics of what's known to determine if it's TSL or k1.
 
-- **Prepare the compilelist:** Before the patchloop runs, the patcher will first copy all the files in the namespace tslpatchdata folder matching '.nss' extension to a temporary directory. If there is a 'nwscript.nss', it will automatically append a patch to installlist the nwscript.nss to the Override folder. This is done because some versions of nwnnsscomp.exe will rely on nwscript.nss being in Override rather than tslpatchdata. Specifically the KOTOR Tool version of nwnnsscomp.exe
+- **Prepare the [CompileList]:** Before the patch loop runs, the patcher will first copy all the files in the namespace tslpatchdata folder matching '.nss' extension to a temporary directory. If there is a 'nwscript.nss', it will automatically append a patch to [InstallList] the nwscript.nss to the Override folder. This is done because some versions of nwnnsscomp.exe will rely on nwscript.nss being in Override rather than tslpatchdata. Specifically the KOTOR Tool version of nwnnsscomp.exe
 
 ### The Patch Loop
 
@@ -105,7 +105,7 @@ A simple `for patch in patch_loop` runs, wrapped in a `try-except`. The try-exce
 - Log error on failure (IO exceptions, permission issues, etc.)
 
 4. **Patch the resource found by step 3.**: Apply the modifications to the source file determined by step 3.
-- If holopatcher determined that there's nothing to write back to disk (e.g. compilelist was called on an include file), continue to the next patch and stop here.
+- If holopatcher determined that there's nothing to write back to disk (e.g. [CompileList] was called on an include file), continue to the next patch and stop here.
 
 5. **Handle !OverrideType**: A widely unknown tslpatcher feature is configurable nature of override handling. If a file is being installed into a capsule, and that file already exists in Override, there are 3 actions that the patcher can be configured with:
 
@@ -122,6 +122,6 @@ source code @ [tslpatcher.mods.template](https://github.com/NickHugi/PyKotor/blo
 
 6. **Save the resource**: Save the resource to the KOTOR path on disk. !DefaultDestination and !Destination and !Filename/!SaveAs configure this.
 
-7. **Cleanup post-processed scripts**: If `SaveProcessedScripts=0` or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
+7. **Cleanup post-processed scripts**: If [`SaveProcessedScripts=0`](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L395) or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
 
 8. Calculate the total patches completed.
