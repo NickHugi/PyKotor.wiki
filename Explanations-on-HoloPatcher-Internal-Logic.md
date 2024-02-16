@@ -1,8 +1,8 @@
 _This page describes the internal logic and some nuances of the patcher. If you're just getting started with HoloPatcher, please visit [Installing Mods with HoloPatcher](https://github.com/NickHugi/PyKotor/wiki/Installing-Mods-with-HoloPatcher)_
 
-Generally speaking, HoloPatcher is composed of three main parts.
+Generally speaking, HoloPatcher is composed of three main parts: the UI/Interface, the ConfigReader, and the Patcher.
 
-# UI
+# UI/Interface
 
 source code @ [Tools/HoloPatcher/src](https://github.com/NickHugi/PyKotor/blob/master/Tools/HoloPatcher/src/__main__.py)
 
