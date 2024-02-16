@@ -158,7 +158,7 @@ with it, and all include files those scripts use, into the tslpatchdata folder.
 
 2.9.Start ChangeEdit.exe to configure what the TSLPatcher should do with your files. See section
 3 below for more information about ChangeEdit. Create a new configuration file in
-ChangeEdit and name it exactly changes.ini , and save it inside the tslpatchdata folder.
+ChangeEdit and name it exactly [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) , and save it inside the tslpatchdata folder.
 
 This file will contain all the work instructions for the TSLPatcher, telling it what to do with
 your files. Unless you really know what you are doing you should use ChangeEdit to create
@@ -186,13 +186,13 @@ This can be used to create shortcuts or batch files for several different instal
 options for the same mod, where each shortcut defines a different INI file as
 parameter that will be used for installation. To allow users to pick between
 different install options within the TSLPatcher application it is recommended
-to use the Setup List/Namespaces.ini configuration instead.
+to use the Setup List/[namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) configuration instead.
 
 ## 3. ChangeEdit
 
 _ChangeEdit_ is a helper application made to make it a bit easier to configure what the TSLPatcher
 should do with your Mod files. While it will hardly win any awards for user friendliness, it
-should still make it a bit easier than creating a changes.ini file by hand, and certainly a little
+should still make it a bit easier than creating a [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) file by hand, and certainly a little
 harder to make mistakes.
 
 The purpose of _ChangeEdit_ is to create a _changes.ini_ file. This is the file that the TSLPatcher reads
@@ -435,7 +435,7 @@ Clicking this button will prompt you to specify a Modifier label. A Modifier lab
 identifier used by the TSLPatcher to keep track of this particular change, and is not something
 that will be written to any of the game files. You can name the label whatever you want, as long
 as it only contains alphanumerical characters, no spaces and is **unique** throughout this
-changes.ini file. It is suggested that you name it in a way that will help you remember what the
+[changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) file. It is suggested that you name it in a way that will help you remember what the
 modifier does.
 
 When you have specified a Modifier, the _Modify 2DA line_ window will open. First set which
@@ -486,7 +486,7 @@ Clicking this button will prompt you to specify a Modifier label. A Modifier lab
 identifier used by the TSLPatcher to keep track of this particular change, and is not something
 that will be written to any of the game files. You can name the label whatever you want, as long
 as it only contains alphanumerical characters, no spaces and is **unique** throughout this
-changes.ini file. It is suggested that you name it in a way that will help you remember what the
+[changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) file. It is suggested that you name it in a way that will help you remember what the
 modifier does.
 
 When you have specified a Modifier, the _Copy 2DA line_ window will open. First select which
@@ -543,7 +543,7 @@ Clicking this button will prompt you to specify a Modifier label. A Modifier lab
 identifier used by the TSLPatcher to keep track of this particular change, and is not something
 that will be written to any of the game files. You can name the label whatever you want, as long
 as it only contains alphanumerical characters, no spaces and is **unique** throughout this
-changes.ini file. It is suggested that you name it in a way that will help you remember what the
+[changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) file. It is suggested that you name it in a way that will help you remember what the
 modifier does.
 
 Next, set the desired column label for your new column in the "New column label" input box.
@@ -921,7 +921,7 @@ The right panel in the ChangeEdit window will now display a list of all sound en
 you have added for this Soundset file. To add a modifier, select an Entry from the SSF Entry
 drop down menu below the grid, and type in either a StrRef# token, a 2DAMEMORY# token or a
 valid StrRef number in the StrRef input box below it. The drop down list of the StrRef box will list
-any StrRef# and 2DAMEMORY# tokens that have been assigned in this changes.ini file which you
+any StrRef# and 2DAMEMORY# tokens that have been assigned in this [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) file which you
 can choose from to save some typing.
 
 To save your modifier, click the red up-arrow icon and it will be added to the grid. To edit an
@@ -942,38 +942,38 @@ out what any of those entries are for, please let me know.
 ## 3.8. Setup List............................................................................................................................................
 
 This section is not accessible from the Tree View since it is independent of a particular
-changes.ini file. This functionality is accessed from the Files menu. This functionality was added
+[changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) file. This functionality is accessed from the Files menu. This functionality was added
 in TSLPatcher v1.2.7.
 
 Quick overview
 A Setup List is a way of providing more than one possible way of installing a Mod from the
 same Installer. It may for example be used to let the user choose to update a previously
 installed version of the Mod, or install it completely from scratch. Technically it will allow you
-to create multiple changes.ini and info.rtf files and present the user with a list of options where
+to create multiple [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) and info.rtf files and present the user with a list of options where
 they pick which set to use when TSLPatcher is launched. This is configured in a separate INI
-format file that must always be named namespaces.ini , and be located directly in the tslpatchdata
+format file that must always be named [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) , and be located directly in the tslpatchdata
 folder.
 
-If the namespaces.ini file is present within the tslpatchdata folder a dialog box is shown when
+If the [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) file is present within the tslpatchdata folder a dialog box is shown when
 TSLPatcher (1.2.7 or later) is launched, presenting the user with a dropdown list of available
 installation options, and a short description of each. When the user has selected which Setup to
 use, the associated INI and RTF file are loaded and the main TSLPatcher window is shown like
-before. If the namespaces.ini file does not exist within the tslpatchdata folder, TSLPatcher will not
+before. If the [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) file does not exist within the tslpatchdata folder, TSLPatcher will not
 show this dialog box and just go to the main window like it usually does.
 
 Configuration
-To configure a namespaces.ini file, launch ChangeEdit.exe and choose Setup Lists from the File
-menu. In this submenu you can choose to either create a new namespaces.ini file, or open an
+To configure a [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) file, launch ChangeEdit.exe and choose Setup Lists from the File
+menu. In this submenu you can choose to either create a new [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) file, or open an
 existing one for editing. If you create a new one, note that it must always be named exactly
-namespaces.ini for the TSLPatcher to read it. A new edit window will open.
+[namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) for the TSLPatcher to read it. A new edit window will open.
 
 The list to the left lists all the different sets of Setup INI/RTF files present in the current
-namespaces.ini file. To edit an existing Setup, click it in the list, and its data will be loaded into
+[namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) file. To edit an existing Setup, click it in the list, and its data will be loaded into
 the box on the right.
 
 To create a new Setup, click the New... icon above the list. You will be asked to specify an
-identifier label for your new Setup. Like with modifier labels in changes.ini , this identifier
-should be unique within the namespaces.ini file and only contain alphanumerical characters or
+identifier label for your new Setup. Like with modifier labels in [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) , this identifier
+should be unique within the [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6) file and only contain alphanumerical characters or
 underscores and no spaces. While it will never be displayed to the user, only used internally,
 you should pick something that helps you remember what the setup is.
 
@@ -981,7 +981,7 @@ To edit the values of a selected or newly created Setup, use the input boxes in 
 right. The following fields are available:
 
 Config file name - This is the name of the INI file the TSLPatcher will look in for instructions
-on what to do. This is usually changes.ini, but you can specify another name here if you have
+on what to do. This is usually [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), but you can specify another name here if you have
 more than one configuration file in the tslpatchdata folder.
 
 Info file name – This is the name of the RTF format document that will be displayed in the text

@@ -1,6 +1,6 @@
 _This page describes the internal logic and some nuances of the patcher. If you're just getting started with HoloPatcher, please visit [Installing Mods with HoloPatcher](https://github.com/NickHugi/PyKotor/wiki/Installing-Mods-with-HoloPatcher)_
 
-Generally speaking, HoloPatcher is composed of three main parts: the UI/Interface, the ConfigReader, and the Patcher.
+Generally speaking, HoloPatcher is composed of three main parts: the UI/Interface, the [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127), and the Patcher.
 
 # UI/Interface
 
@@ -25,19 +25,19 @@ installer.install()
 
 Note:
 - When the `--install` option is passed, the `install()` call is executed in the same thread. When normal execution through the UI is used (a user presses 'install'), a new thread will be created. This is done for proper handling of stdout/stderr.
-- When the mod does not have a namespaces.ini, holopatcher creates one internally with a single 'changes.ini' entry. This is how the top combobox works and why it'll always have an entry despite a mod not providing a namespaces.ini.
+- When the mod does not have a [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6), holopatcher creates one internally with a single '[changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48)' entry. This is how the top combobox works and why it'll always have an entry despite a mod not providing a [namespaces.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/namespaces.py#L6).
 
-# ConfigReader
+# [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127)
 
 source code @ [pykotor.tslpatcher.reader](https://github.com/NickHugi/PyKotor/blob/master/Tools/HoloPatcher/src/__main__.py)
 
-the ConfigReader is responsible for parsing a changes.ini and accumulating the patches to execute. This happens immediately when the mod is loaded by the user or when swapping options in the namespaces comboboxes. As such, any errors/exceptions/crashes that happen in this code will *always* be before the patcher modifies game files.
+the [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127) is responsible for parsing a [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) and accumulating the patches to execute. This happens immediately when the mod is loaded by the user or when swapping options in the namespaces comboboxes. As such, any errors/exceptions/crashes that happen in this code will *always* be before the patcher modifies game files.
 
 # Patcher
 
 source code @ [pykotor.tslpatcher.patcher](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py)
 
-The patcher itself handles all the errors/output/modifications of the patches accumulated by the ConfigReader.
+The patcher itself handles all the errors/output/modifications of the patches accumulated by the [ConfigReader](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/reader.py#L127).
 
 ## PatchLists
 
@@ -52,7 +52,7 @@ As can be seen each class inherits [PatcherModifications](https://github.com/Nic
 
 source code @ [pykotor.tslpatcher.patcher](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L326)
 
-The patch routine will execute all loaded changes.ini patches in a single thread.
+The patch routine will execute all loaded [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) patches in a single thread.
 
 
 ### Patchlist Priority Order
@@ -77,7 +77,7 @@ We doubt these priority order changes will affect the output of any mods. If you
 
 ### Final validations
 
-- patcher will once again check if changes.ini is found on disk
+- patcher will once again check if [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) is found on disk
 - patcher will validate the kotor directory matches the heuristics of what's known to determine if it's TSL or k1.
 
 - **Prepare the compilelist:** Before the patchloop runs, the patcher will first copy all the files in the namespace tslpatchdata folder matching '.nss' extension to a temporary directory. If there is a 'nwscript.nss', it will automatically append a patch to installlist the nwscript.nss to the Override folder. This is done because some versions of nwnnsscomp.exe will rely on nwscript.nss being in Override rather than tslpatchdata. Specifically the KOTOR Tool version of nwnnsscomp.exe
@@ -122,6 +122,6 @@ source code @ [tslpatcher.mods.template](https://github.com/NickHugi/PyKotor/blo
 
 6. **Save the resource**: Save the resource to the KOTOR path on disk. !DefaultDestination and !Destination and !Filename/!SaveAs configure this.
 
-7. **Cleanup post-processed scripts**: If `SaveProcessedScripts=0` or not available in the changes.ini, cleanup the temp folder created in the Final Validations.
+7. **Cleanup post-processed scripts**: If `SaveProcessedScripts=0` or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
 
 8. Calculate the total patches completed.
