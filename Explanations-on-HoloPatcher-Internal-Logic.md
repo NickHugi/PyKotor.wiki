@@ -122,6 +122,10 @@ source code @ [tslpatcher.mods.template](https://github.com/NickHugi/PyKotor/blo
 
 **Step 6: Save the resource**: Save the resource to the KOTOR path on disk. !DefaultDestination and !Destination and !Filename/!SaveAs configure this.
 
-**Step 7: Cleanup post-processed scripts**: If [`SaveProcessedScripts=0`](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L395) or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
+**Step 7:** Repeat from step 1 for the next patch, until all patches have been completed.
+
+### All patches complete, cleanup
+
+**Step 8: Cleanup post-processed scripts**: If [`SaveProcessedScripts=0`](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L395) or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
 
 **Step 8:** Calculate the total patches completed.
