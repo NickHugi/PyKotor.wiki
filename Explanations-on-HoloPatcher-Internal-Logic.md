@@ -75,10 +75,10 @@ The priority order has been changed for various reasons, mostly relating to usea
 
 We doubt these priority order changes will affect the output of any mods. If you discover one, please report an issue.
 
-### Final validations
+### Final validations Before Modifications.
 
-- patcher will once again check if [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) is found on disk
-- patcher will validate the kotor directory matches the heuristics of what's known to determine if it's TSL or k1.
+- Patcher will once again check if [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48) is found on disk
+- Patcher will determine if the kotor directory is valid. Uses various heuristics of what's known about the files to safely determine if it's TSL or k1.
 
 - **Prepare the [CompileList]:** Before the patch loop runs, the patcher will first copy all the files in the namespace tslpatchdata folder matching '.nss' extension to a temporary directory. If there is a 'nwscript.nss', it will automatically append a patch to [InstallList] the nwscript.nss to the Override folder. This is done because some versions of nwnnsscomp.exe will rely on nwscript.nss being in Override rather than tslpatchdata. Specifically the KOTOR Tool version of nwnnsscomp.exe
 
