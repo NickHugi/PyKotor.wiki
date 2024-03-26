@@ -93,10 +93,10 @@ HoloPatcher is *finally* ready to start applying the patches and modifying the i
 - If the resource does not exist, write the patch's intended filepath into the `remove these files.txt` file.
 - If the patch intends to install into a capsule (.mod/.erf/.rim/.sav) and the capsule DOES NOT exist, throw a FileNotFoundError (matches tslpatcher behavior)
 
-Step 2. [Log the operation](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L265), such as `patching existing file in the 'path' folder'.
+**Step 2**. [Log the operation](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L265), such as `patching existing file in the 'path' folder'.
 - Note: [Replacements are handled differently (src code `skip_if_not_replace=True`)](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/mods/template.py#L41) for both [CompileList] and [InstallList]
 
-Step 3. **Lookup the resource to patch**: Determine [where to find the source file](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L191) that should be patched.
+**Step 3**. **Lookup the resource to patch**: Determine [where to find the source file](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L191) that should be patched.
 
 - Check if file should be replaced or doesn't exist at output. If either condition passes, load from the mod path
 - Otherwise, load the file to be patched from the destination if it exists.
@@ -104,7 +104,7 @@ Step 3. **Lookup the resource to patch**: Determine [where to find the source fi
     - If destination is intended to be inside of a capsule, pull the resource from the capsule.
 - Log error on failure (IO exceptions, permission issues, etc.)
 
-Step 4. **Patch the resource found by step 3.**: Apply the modifications to the source file determined by step 3.
+**Step 4**. **Patch the resource found by step 3.**: Apply the modifications to the source file determined by step 3.
 - If holopatcher determined that there's nothing to write back to disk (e.g. [CompileList] was called on an include file), continue to the next patch and stop here.
 
 Step 5. **Handle `!OverrideType`**: A widely unknown TSLPatcher feature is configurable nature of override handling. If a file is being installed into a capsule, and that file already exists in Override, there are 3 actions that the patcher can be configured with:
@@ -120,8 +120,8 @@ class OverrideType:
 
 source code @ [tslpatcher.mods.template](https://github.com/NickHugi/PyKotor/blob/master/Libraries/PyKotor/src/pykotor/tslpatcher/mods/template.py#L14)
 
-Step 6. **Save the resource**: Save the resource to the KOTOR path on disk. !DefaultDestination and !Destination and !Filename/!SaveAs configure this.
+**Step 6**. **Save the resource**: Save the resource to the KOTOR path on disk. !DefaultDestination and !Destination and !Filename/!SaveAs configure this.
 
-Step 7. **Cleanup post-processed scripts**: If [`SaveProcessedScripts=0`](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L395) or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
+**Step 7**. **Cleanup post-processed scripts**: If [`SaveProcessedScripts=0`](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/patcher.py#L395) or not available in the [changes.ini](https://github.com/NickHugi/PyKotor/blob/74b6fc1a8571829544509535d0f3adf619fcbe36/Libraries/PyKotor/src/pykotor/tslpatcher/config.py#L48), cleanup the temp folder created in the Final Validations.
 
-Step 8. Calculate the total patches completed.
+**Step 8**. Calculate the total patches completed.
