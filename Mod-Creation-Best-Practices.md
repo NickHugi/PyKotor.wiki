@@ -17,7 +17,8 @@ The summary:
 It was easy for me to remove 4 droids instead of 2, and then create 2 in new positions. But if one needs to, for example, remove 5 out of 30 instances of an object in a module, then one should probably use the `GetFirstObjectInShape/GetNextObjectInShape` functions.
 
 Example of code:
-```void main(){ 
+```nwscript
+void main(){ 
     if(GetLocalNumber( OBJECT_SELF, 32 ) != 150){ 
       DestroyObjectsByTag("objectTag");
       //DestroyPlaceablesAndCreaturesInArea(oLoc1, SHAPE_CUBE, 36.0f); 
@@ -41,7 +42,8 @@ void DestroyPlaceablesAndCreaturesInArea(location oLoc1, int nShape, float areaS
     DestroyObject(oPlc);
     oPlc = GetNextObjectInShape(nShape, areaSize, oLoc1, 0, OBJECT_TYPE_CREATURE | OBJECT_TYPE_PLACEABLE);
   }
-}```
+}
+```
 
 ## Storing 2DAMEMORY without duplicating/creating a row
 The ExclusiveColumn field is perfect for this situation. Here's an example where we know the 'label' and we want to simply store the RowIndex.
