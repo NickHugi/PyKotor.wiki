@@ -3,7 +3,7 @@
 A common problem you may encounter when creating a mod, is the inability to remove a gff struct. Let's say you want to remove a GIT instance to be compatible with another mod. Both HoloPatcher and TSLPatcher do not support this. However, you can work around it.
 
 ## Storing 2DAMEMORY without duplicating/creating a row
-The ExclusiveColumn field is perfect for this situation. Here's an example where we know the 'label' and we want to simply grab a specific cell's contents:
+The ExclusiveColumn field is perfect for this situation. Here's an example where we know the 'label' and we want to simply store the RowIndex.
 ```ini
 [genericdoors.2da]
 CopyRow0=copy_row_0
