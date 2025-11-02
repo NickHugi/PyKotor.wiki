@@ -1152,5 +1152,3 @@ Common GFF-based file types you can modify:
 ---
 
 **For issues or questions**, check PyKotor’s GitHub Issues or the KotOR modding forums.
-
-
