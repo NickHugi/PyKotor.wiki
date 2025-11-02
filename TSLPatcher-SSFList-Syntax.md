@@ -28,7 +28,7 @@ Replace0=different_soundset.ssf
 !SourceFile=source.ssf
 !ReplaceFile=0
 
-# Modify sound entries
+; Modify sound entries
 Battlecry 1=12345
 Battlecry 2=2DAMEMORY5
 Attack 1=StrRef10
@@ -89,16 +89,16 @@ Where:
 
 ```ini
 [example.ssf]
-# Set sound to a constant stringref number
+; Set sound to a constant stringref number
 Battlecry 1=12345
 
-# Set sound to a TLK memory token
+; Set sound to a TLK memory token
 Selected 1=StrRef5
 
-# Set sound to a 2DA memory token
+; Set sound to a 2DA memory token
 Attack 1=2DAMEMORY10
 
-# Negative values are supported (represents "no sound")
+; Negative values are supported (represents "no sound")
 Pain 1=-1
 ```
 
@@ -119,10 +119,10 @@ SSFList supports both TLK and 2DA memory tokens for dynamic stringref assignment
 
 ```ini
 [example.ssf]
-# Use StrRef5 from TLK memory
+; Use StrRef5 from TLK memory
 Battlecry 1=StrRef5
 
-# Use StrRef12 from TLK memory
+; Use StrRef12 from TLK memory
 Attack 1=StrRef12
 ```
 
@@ -136,10 +136,10 @@ Attack 1=StrRef12
 
 ```ini
 [example.ssf]
-# Use 2DAMEMORY5 from 2DA memory
+; Use 2DAMEMORY5 from 2DA memory
 Selected 1=2DAMEMORY5
 
-# Use 2DAMEMORY10 from 2DA memory
+; Use 2DAMEMORY10 from 2DA memory
 Pain 1=2DAMEMORY10
 ```
 
@@ -242,13 +242,13 @@ This example uses 2DAMEMORY tokens to reference row indices from a custom appear
 2DAMEMORY102=sound_selected_row
 
 [appearance_sounds.2da]
-# Column is soundset_strref
+; Column is soundset_strref
 row_label|soundset_strref
 JediVoice|50000
 SithVoice|50100
 
 [sound_battlecry_row]
-# References the appearance_sounds.2da row index
+; References the appearance_sounds.2da row index
 RowIndex=2DAMEMORY100
 
 [sound_selected_row]
@@ -275,14 +275,14 @@ File0=modify_existing.ssf
 Replace0=always_fresh.ssf
 
 [modify_existing.ssf]
-# This will be loaded from Override if it exists,
-# otherwise copied from tslpatchdata and then modified
+; This will be loaded from Override if it exists,
+; otherwise copied from tslpatchdata and then modified
 Battlecry 1=60001
 Selected 1=60002
 
 [always_fresh.ssf]
-# This will always copy fresh from tslpatchdata,
-# overwriting any existing file, then be modified
+; This will always copy fresh from tslpatchdata,
+; overwriting any existing file, then be modified
 Battlecry 1=70001
 Selected 1=70002
 ```
@@ -399,7 +399,7 @@ This example demonstrates setting sound entries to -1 (no sound):
 File0=quiet_character.ssf
 
 [quiet_character.ssf]
-# Remove all battle cries
+; Remove all battle cries
 Battlecry 1=-1
 Battlecry 2=-1
 Battlecry 3=-1
@@ -407,7 +407,7 @@ Battlecry 4=-1
 Battlecry 5=-1
 Battlecry 6=-1
 
-# Keep only selection sounds
+; Keep only selection sounds
 Selected 1=12345
 Selected 2=12346
 Selected 3=12347
@@ -447,13 +447,13 @@ File0=voice1.ssf
 File1=voice2.ssf
 
 [voice1.ssf]
-# Inherits !DefaultDestination=Override
-# Inherits !DefaultSourceFolder=voices
+; Inherits !DefaultDestination=Override
+; Inherits !DefaultSourceFolder=voices
 Battlecry 1=10001
 
 [voice2.ssf]
-# Inherits !DefaultDestination=Override
-# Inherits !DefaultSourceFolder=voices
+; Inherits !DefaultDestination=Override
+; Inherits !DefaultSourceFolder=voices
 !SourceFolder=voices/alternate
 Battlecry 1=20001
 ```

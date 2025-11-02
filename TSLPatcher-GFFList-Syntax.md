@@ -31,11 +31,11 @@ Replace0=different_dlg.dlg
 !SourceFile=source.dlg
 !ReplaceFile=1
 
-# Modify existing fields
+; Modify existing fields
 FieldName=123
 NestedField\0\SubField=value
 
-# Add new fields
+; Add new fields
 AddField0=new_field_add
 
 [new_field_add]
@@ -44,7 +44,7 @@ Path=
 Label=MyNewField
 Value=42
 
-# Use 2DA memory tokens
+; Use 2DA memory tokens
 2DAMEMORY0=!FieldPath
 2DAMEMORY1=2DAMEMORY2
 ```
@@ -83,20 +83,20 @@ To change an existing field's value, use the field name as the key:
 
 ```ini
 [example.uti]
-# Modify root-level field
+; Modify root-level field
 LocalizedName=strref12345
 
-# Modify nested field (use backslash to separate path components)
+; Modify nested field (use backslash to separate path components)
 PropertiesList\0\Subtype=5
 Comment(objref)=2DAMEMORY10
 
-# Modify localized string strref
+; Modify localized string strref
 Comments(strref)=123
 
-# Modify localized string substring (lang0 = English)
+; Modify localized string substring (lang0 = English)
 Comments(lang0)=Hello World
 
-# Modify vector/orientation
+; Modify vector/orientation
 Position=1.5|2.0|3.0
 Orientation=0.0|0.0|0.0|1.0
 ```
@@ -314,13 +314,13 @@ Store and retrieve 2DA data:
 
 ```ini
 [example.uti]
-# Store root-level field path
+; Store root-level field path
 2DAMEMORY0=!FieldPath
 
-# Copy value between tokens
+; Copy value between tokens
 2DAMEMORY1=2DAMEMORY2
 
-# Store list index
+; Store list index
 AddField0=new_list_entry
 [new_list_entry]
 FieldType=Struct
@@ -348,13 +348,13 @@ Reference TLK entries:
 
 ```ini
 [example.uti]
-# Direct strref reference
+; Direct strref reference
 LocalizedName=strref12345
 
-# Use TLK memory token
+; Use TLK memory token
 LocalizedName=StrRef5
 
-# In AddField with LocString
+; In AddField with LocString
 AddField0=localized_description
 [localized_description]
 FieldType=ExoLocString
@@ -366,14 +366,14 @@ StrRef=StrRef8
 ### Using Memory Tokens as Values
 
 ```ini
-# Use 2DA token as field value
+; Use 2DA token as field value
 [example.uti]
 ModelVariation=2DAMEMORY5
 
-# Use TLK token as field value
+; Use TLK token as field value
 LocalizedName=StrRef3
 
-# Use memory in nested fields
+; Use memory in nested fields
 AddField0=dynamic_property
 [dynamic_property]
 FieldType=Word
@@ -456,7 +456,7 @@ Store and use field paths dynamically:
 
 ```ini
 [example.dlg]
-# First, add a field and store its path
+; First, add a field and store its path
 AddField0=dynamic_reply
 [dynamic_reply]
 FieldType=Struct
@@ -473,7 +473,7 @@ Label=Text
 StrRef=-1
 lang0=Dynamic reply text
 
-# Later, use that stored path to modify the field
+; Later, use that stored path to modify the field
 2DAMEMORY0(strref)=StrRef50
 ```
 
@@ -522,11 +522,11 @@ File0=my_item.uti
 [my_item.uti]
 !Destination=override
 
-# Modify existing fields
+; Modify existing fields
 LocalizedName=strref50000
 Description=strref50001
 BaseItem=28
-# Add new property
+; Add new property
 AddField0=new_property
 
 [new_property]
@@ -559,7 +559,7 @@ File0=my_dialog.dlg
 [my_dialog.dlg]
 !Destination=override
 
-# Add new entry
+; Add new entry
 AddField0=new_entry
 
 [new_entry]
@@ -615,7 +615,7 @@ File0=new_creature.utc
 [new_creature.utc]
 !Destination=override
 
-# Use 2DA memory token for appearance (set elsewhere)
+; Use 2DA memory token for appearance (set elsewhere)
 AddField0=appearance_value
 
 [appearance_value]
@@ -624,7 +624,7 @@ Path=
 Label=Appearance_Type
 Value=2DAMEMORY5
 
-# Add localized name using TLK token
+; Add localized name using TLK token
 AddField0=name_field
 
 [name_field]
@@ -644,7 +644,7 @@ File0=global.jrl
 [global.jrl]
 !Destination=override
 
-# Add new category with ListIndex
+; Add new category with ListIndex
 AddField0=new_category
 
 [new_category]
@@ -671,7 +671,7 @@ File0=complex_item.uti
 [complex_item.uti]
 !Destination=override
 
-# Add properties list with multiple entries
+; Add properties list with multiple entries
 AddField0=properties_list
 
 [properties_list]
@@ -773,7 +773,7 @@ Value=15
 File0=item.uti
 
 [item.uti]
-# Add struct to list, store index
+; Add struct to list, store index
 AddField0=store_index_property
 
 [store_index_property]
@@ -783,7 +783,7 @@ Label=
 TypeId=7
 2DAMEMORY0=ListIndex
 
-# Later, use that index elsewhere
+; Later, use that index elsewhere
 Index=2DAMEMORY0
 ```
 
@@ -794,7 +794,7 @@ Index=2DAMEMORY0
 File0=dialog.dlg
 
 [dialog.dlg]
-# Add entry with stored strref
+; Add entry with stored strref
 AddField0=entry_with_strref
 
 [entry_with_strref]
@@ -821,7 +821,7 @@ lang4=German text
 File0=templates.uti
 
 [templates.uti]
-# Store value from 2DA
+; Store value from 2DA
 AddField0=from_2da
 
 [from_2da]
@@ -830,10 +830,10 @@ Path=
 Label=From2DA
 Value=2DAMEMORY10
 
-# Copy 2DA token
+; Copy 2DA token
 2DAMEMORY20=2DAMEMORY10
 
-# Use copied token
+; Use copied token
 AddField0=use_copied
 
 [use_copied]

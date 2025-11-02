@@ -306,13 +306,13 @@ If you've modified an archive using GFFList or CompileList (e.g., added resource
 File0=Modules\901myn.mod
 
 [Modules\901myn.mod]
-# ... GFF modifications ...
+; ... GFF modifications ...
 
 [InstallList]
 Folder0=Modules
 
 [Modules]
-Replace0=901myn.mod  # Must include to save the modified archive
+Replace0=901myn.mod  ; Must include to save the modified archive
 ```
 
 ## Renaming Files
@@ -551,7 +551,7 @@ If a folder key in `[InstallList]` references a section that doesn't exist, a `K
 ```ini
 [InstallList]
 Folder0=NonExistentFolder
-# Error: Section [NonExistentFolder] not found
+; Error: Section [NonExistentFolder] not found
 ```
 
 ### Missing Source Files

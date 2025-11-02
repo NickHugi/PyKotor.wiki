@@ -18,10 +18,10 @@ It was easy for me to remove 4 droids instead of 2, and then create 2 in new pos
 
 Example of code:
 ```nwscript
-void main(){ 
-    if(GetLocalNumber( OBJECT_SELF, 32 ) != 150){ 
+void main(){
+    if(GetLocalNumber( OBJECT_SELF, 32 ) != 150){
       DestroyObjectsByTag("objectTag");
-      //DestroyPlaceablesAndCreaturesInArea(oLoc1, SHAPE_CUBE, 36.0f); 
+      //DestroyPlaceablesAndCreaturesInArea(oLoc1, SHAPE_CUBE, 36.0f);
       SetLocalNumber(OBJECT_SELF, 32, 150);
     }
 }

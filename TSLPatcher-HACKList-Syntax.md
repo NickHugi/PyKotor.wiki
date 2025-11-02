@@ -38,7 +38,7 @@ Replace0=otherscript.ncs
 !SaveAs=mypatched.ncs
 ReplaceFile=0
 
-# Byte-level modifications
+; Byte-level modifications
 0x15=12345
 32=u16:2DAMEMORY1
 64=u8:255
@@ -129,15 +129,15 @@ HACKList integrates seamlessly with TSLPatcher's memory token system, allowing d
 Reference values stored in TLKList memory:
 
 ```ini
-# In TLKList section, this would define StrRef5
+; In TLKList section, this would define StrRef5
 StrRef5=123456
 
-# In HACKList, inject it into bytecode
+; In HACKList, inject it into bytecode
 [HACKList]
 File0=myscript.ncs
 
 [myscript.ncs]
-# At offset 0x100, write the StrRef value
+; At offset 0x100, write the StrRef value
 0x100=StrRef5
 ```
 
@@ -152,17 +152,17 @@ File0=myscript.ncs
 Reference values stored in 2DAList memory:
 
 ```ini
-# In 2DAList section, this would store a row number
+; In 2DAList section, this would store a row number
 Add2DALine1=appearance.2da
 [Add2DALine1]
 2DAMEMORY1=RowIndex
 
-# In HACKList, inject it into bytecode
+; In HACKList, inject it into bytecode
 [HACKList]
 File0=myscript.ncs
 
 [myscript.ncs]
-# At offset 0x50, write the 2DA memory value
+; At offset 0x50, write the 2DA memory value
 0x50=2DAMEMORY1
 ```
 
@@ -252,7 +252,7 @@ Replace a hardcoded constant in a compiled script:
 File0=combat_script.ncs
 
 [combat_script.ncs]
-# At offset 0x50, change a damage value from 10 to 50
+; At offset 0x50, change a damage value from 10 to 50
 0x50=u16:50
 ```
 
@@ -268,7 +268,7 @@ StrRef1=My New Dialog Entry
 File0=dialog_script.ncs
 
 [dialog_script.ncs]
-# At offset 0x100, inject the StrRef value
+; At offset 0x100, inject the StrRef value
 0x100=StrRef1
 ```
 
@@ -281,13 +281,13 @@ Modify several offsets in the same file:
 File0=spell_script.ncs
 
 [spell_script.ncs]
-# Patch spell ID at 0x30
+; Patch spell ID at 0x30
 0x30=u16:123
 
-# Patch damage amount at 0x50
+; Patch damage amount at 0x50
 0x50=u32:999
 
-# Patch duration at 0x70
+; Patch duration at 0x70
 0x70=u16:60
 ```
 
@@ -306,7 +306,7 @@ Add2DALine1=spells.2da
 File0=spell_handler.ncs
 
 [spell_handler.ncs]
-# Inject the row number at offset 0x88
+; Inject the row number at offset 0x88
 0x88=2DAMEMORY5
 ```
 
@@ -322,19 +322,19 @@ Replace0=old_script.ncs
 [complex_script.ncs]
 ReplaceFile=1
 
-# 8-bit flag value
+; 8-bit flag value
 0x20=u8:1
 
-# 16-bit numeric literal
+; 16-bit numeric literal
 0x30=u16:4096
 
-# 32-bit StrRef from memory
+; 32-bit StrRef from memory
 0x40=StrRef10
 
-# 32-bit 2DA memory reference
+; 32-bit 2DA memory reference
 0x50=2DAMEMORY3
 
-# Direct hex value
+; Direct hex value
 0x60=u32:0xDEADBEEF
 ```
 
@@ -351,7 +351,7 @@ File0=modified_script.ncs
 !Destination=Modules\mymod.mod
 ReplaceFile=1
 
-# Multiple modifications
+; Multiple modifications
 0x50=u16:100
 0x60=StrRef5
 ```
@@ -426,14 +426,14 @@ Many vanilla scripts have hardcoded StrRef values. HACKList lets you redirect th
 
 ```ini
 [TLKList]
-# Add your custom string
+; Add your custom string
 StrRef99=New Dialog Text
 
 [HACKList]
 File0=old_dialog.ncs
 
 [old_dialog.ncs]
-# Replace hardcoded StrRef 12345 with your new one
+; Replace hardcoded StrRef 12345 with your new one
 0x100=StrRef99
 ```
 
@@ -452,7 +452,7 @@ Add2DALine1=spells.2da
 File0=spell_handler.ncs
 
 [spell_handler.ncs]
-# Inject the new spell's row number
+; Inject the new spell's row number
 0x88=2DAMEMORY7
 ```
 
@@ -465,13 +465,13 @@ Modify damage, duration, or other gameplay values without recompiling:
 File0=combat_init.ncs
 
 [combat_init.ncs]
-# Change damage from 10 to 50
+; Change damage from 10 to 50
 0x30=u16:50
 
-# Change duration from 30 to 60 seconds
+; Change duration from 30 to 60 seconds
 0x50=u16:60
 
-# Change cooldown from 5 to 10 seconds
+; Change cooldown from 5 to 10 seconds
 0x70=u16:10
 ```
 
@@ -484,7 +484,7 @@ Some scripts have debug flags that can be enabled:
 File0=debug_script.ncs
 
 [debug_script.ncs]
-# Enable debug flag (assuming it's a boolean at 0x20)
+; Enable debug flag (assuming it's a boolean at 0x20)
 0x20=u8:1
 ```
 
@@ -497,10 +497,10 @@ Patch bugs in vanilla scripts without distributing modified source:
 File0=buggy_script.ncs
 
 [buggy_script.ncs]
-# Fix incorrect check value
+; Fix incorrect check value
 0x50=u16:1
 
-# Fix incorrect comparison
+; Fix incorrect comparison
 0x70=u32:1000
 ```
 
@@ -593,10 +593,10 @@ All multi-byte values are written in **big-endian** format:
 Unlike other patch lists, HACKList's `ReplaceFile` key does **not** use an exclamation point:
 
 ```ini
-# CORRECT (HACKList syntax)
+; CORRECT (HACKList syntax)
 ReplaceFile=1
 
-# INCORRECT (this is for other sections)
+; INCORRECT (this is for other sections)
 !ReplaceFile=1
 ```
 

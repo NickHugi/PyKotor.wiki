@@ -210,17 +210,17 @@ StrRef42004=0 → Appends entry 0, creates token StrRef0 (from value 0, key igno
 
 ```ini
 [TLKList]
-# Key: StrRef0, Value: 0
-# Reads entry 0 from append.tlk, appends to dialog.tlk, creates token StrRef0
+; Key: StrRef0, Value: 0
+; Reads entry 0 from append.tlk, appends to dialog.tlk, creates token StrRef0
 StrRef0=0
 
-# Key: StrRef1, Value: 1
-# Reads entry 1 from append.tlk, appends to dialog.tlk, creates token StrRef1
+; Key: StrRef1, Value: 1
+; Reads entry 1 from append.tlk, appends to dialog.tlk, creates token StrRef1
 StrRef1=1
 
-# Key: StrRef42004, Value: 0
-# Reads entry 0 from append.tlk (again), appends to dialog.tlk, creates token StrRef0
-# Note: The key (42004) is ignored - token comes from value (0)
+; Key: StrRef42004, Value: 0
+; Reads entry 0 from append.tlk (again), appends to dialog.tlk, creates token StrRef0
+; Note: The key (42004) is ignored - token comes from value (0)
 StrRef42004=0
 ```
 
@@ -257,7 +257,7 @@ AppendFile<arbitrary_number>=<tlk_filename>
 ```ini
 [<tlk_filename>]
 <token_identifier>=<source_index>
-StrRef<token_identifier>=StrRef<source_index>  # Alternative explicit syntax
+StrRef<token_identifier>=StrRef<source_index>  ; Alternative explicit syntax
 ```
 
 **Subsection Parameters**:
@@ -269,22 +269,22 @@ StrRef<token_identifier>=StrRef<source_index>  # Alternative explicit syntax
 
 ```ini
 [TLKList]
-# Key: AppendFile0, Value: planets.tlk
-# Creates subsection [planets.tlk] for mappings
+; Key: AppendFile0, Value: planets.tlk
+; Creates subsection [planets.tlk] for mappings
 AppendFile0=planets.tlk
 
 [planets.tlk]
-# Key: 0, Value: 10
-# Reads entry 10 from planets.tlk, appends to dialog.tlk, creates token StrRef10
+; Key: 0, Value: 10
+; Reads entry 10 from planets.tlk, appends to dialog.tlk, creates token StrRef10
 0=10
 
-# Key: 1, Value: 11
-# Reads entry 11 from planets.tlk, appends to dialog.tlk, creates token StrRef11
+; Key: 1, Value: 11
+; Reads entry 11 from planets.tlk, appends to dialog.tlk, creates token StrRef11
 1=11
 
-# Key: StrRef2, Value: StrRef12 (alternative syntax)
-# Reads entry 12 from planets.tlk, appends to dialog.tlk, creates token StrRef12
-# Note: The "StrRef" prefix in the key is optional and ignored
+; Key: StrRef2, Value: StrRef12 (alternative syntax)
+; Reads entry 12 from planets.tlk, appends to dialog.tlk, creates token StrRef12
+; Note: The "StrRef" prefix in the key is optional and ignored
 StrRef2=StrRef12
 ```
 
@@ -300,11 +300,11 @@ StrRef2=StrRef12
 
 ```ini
 [planets.tlk]
-0=10      # Key: 0 (arbitrary), Value: 10 (functional)
-          # Result: Reads entry 10 from planets.tlk, creates token StrRef10
-50000=10  # Key: 50000 (arbitrary), Value: 10 (functional)
-          # Result: Reads entry 10 from planets.tlk, creates token StrRef10
-          # Note: Same result as above - key doesn't matter
+0=10  ; Key: 0 (arbitrary), Value: 10 (functional)
+          ; Result: Reads entry 10 from planets.tlk, creates token StrRef10
+50000=10  ; Key: 50000 (arbitrary), Value: 10 (functional)
+          ; Result: Reads entry 10 from planets.tlk, creates token StrRef10
+          ; Note: Same result as above - key doesn't matter
 ```
 
 ## Memory System
@@ -332,8 +332,8 @@ memory.memory_str[token_identifier] = new_stringref
 
 ```ini
 [TLKList]
-# Key: StrRef42004, Value: 0
-# Token created: StrRef0 (from value 0, not key 42004)
+; Key: StrRef42004, Value: 0
+; Token created: StrRef0 (from value 0, not key 42004)
 StrRef42004=0
 ```
 
@@ -345,8 +345,8 @@ After this entry is processed, `StrRef0` is available for use in other sections 
 
 ```ini
 [TLKList]
-# Key: StrRef0, Value: 0
-# Appends entry 0 from append.tlk, creates token StrRef0
+; Key: StrRef0, Value: 0
+; Appends entry 0 from append.tlk, creates token StrRef0
 StrRef0=0
 
 [2DAList]
@@ -354,12 +354,12 @@ Table0=spells.2da
 
 [spells.2da]
 AddRow0=new_spell
-# Store the stringref in 2DA memory for cross-file use
+; Store the stringref in 2DA memory for cross-file use
 2DAMEMORY0=StrRef0
 
 [new_spell]
-# Use the TLK stringref token in the spell name
-# Key: name, Value: StrRef0 (token gets replaced with actual stringref)
+; Use the TLK stringref token in the spell name
+; Key: name, Value: StrRef0 (token gets replaced with actual stringref)
 name=StrRef0
 ```
 
@@ -367,15 +367,15 @@ name=StrRef0
 
 ```ini
 [TLKList]
-# Key: StrRef0, Value: 0
-# Appends entry 0 from append.tlk, creates token StrRef0
+; Key: StrRef0, Value: 0
+; Appends entry 0 from append.tlk, creates token StrRef0
 StrRef0=0
 
 [GFFList]
 File0=item.uti
 
 [item.uti]
-# Key: LocalizedName, Value: StrRef0 (token gets replaced with actual stringref)
+; Key: LocalizedName, Value: StrRef0 (token gets replaced with actual stringref)
 LocalizedName=StrRef0
 ```
 
@@ -457,16 +457,16 @@ Add new string entries from `append.tlk` to `dialog.tlk`:
 [TLKList]
 !DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 
-# Key: StrRef0, Value: 0
-# Reads entry 0 from append.tlk, appends to dialog.tlk, creates token StrRef0
+; Key: StrRef0, Value: 0
+; Reads entry 0 from append.tlk, appends to dialog.tlk, creates token StrRef0
 StrRef0=0
 
-# Key: StrRef1, Value: 1
-# Reads entry 1 from append.tlk, appends to dialog.tlk, creates token StrRef1
+; Key: StrRef1, Value: 1
+; Reads entry 1 from append.tlk, appends to dialog.tlk, creates token StrRef1
 StrRef1=1
 
-# Key: StrRef2, Value: 2
-# Reads entry 2 from append.tlk, appends to dialog.tlk, creates token StrRef2
+; Key: StrRef2, Value: 2
+; Reads entry 2 from append.tlk, appends to dialog.tlk, creates token StrRef2
 StrRef2=2
 ```
 
@@ -489,21 +489,21 @@ Add entries from a custom TLK file using index mappings:
 [TLKList]
 !DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 
-# Key: AppendFile0, Value: planets.tlk
-# Creates subsection [planets.tlk] for entry mappings
+; Key: AppendFile0, Value: planets.tlk
+; Creates subsection [planets.tlk] for entry mappings
 AppendFile0=planets.tlk
 
 [planets.tlk]
-# Key: 0, Value: 10
-# Reads entry 10 from planets.tlk, appends to dialog.tlk, creates token StrRef10
+; Key: 0, Value: 10
+; Reads entry 10 from planets.tlk, appends to dialog.tlk, creates token StrRef10
 0=10
 
-# Key: 1, Value: 11
-# Reads entry 11 from planets.tlk, appends to dialog.tlk, creates token StrRef11
+; Key: 1, Value: 11
+; Reads entry 11 from planets.tlk, appends to dialog.tlk, creates token StrRef11
 1=11
 
-# Key: 2, Value: 12
-# Reads entry 12 from planets.tlk, appends to dialog.tlk, creates token StrRef12
+; Key: 2, Value: 12
+; Reads entry 12 from planets.tlk, appends to dialog.tlk, creates token StrRef12
 2=12
 ```
 
@@ -532,13 +532,13 @@ Illustrate that keys are arbitrary and tokens come from values:
 [TLKList]
 !DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 
-# Key: StrRef0, Value: 0 → Creates token StrRef0
+; Key: StrRef0, Value: 0 → Creates token StrRef0
 StrRef0=0
 
-# Key: StrRef42004, Value: 0 → Still creates token StrRef0 (from value 0)
+; Key: StrRef42004, Value: 0 → Still creates token StrRef0 (from value 0)
 StrRef42004=0
 
-# Key: StrRef1, Value: 5 → Creates token StrRef5 (from value 5, not key 1)
+; Key: StrRef1, Value: 5 → Creates token StrRef5 (from value 5, not key 1)
 StrRef1=5
 ```
 
@@ -557,25 +557,25 @@ Use multiple append methods together:
 !DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 !SourceFile=append.tlk
 
-# Key: StrRef0, Value: 0
-# Append from default file, creates token StrRef0
+; Key: StrRef0, Value: 0
+; Append from default file, creates token StrRef0
 StrRef0=0
 
-# Key: StrRef1, Value: 1
-# Append from default file, creates token StrRef1
+; Key: StrRef1, Value: 1
+; Append from default file, creates token StrRef1
 StrRef1=1
 
-# Key: AppendFile0, Value: items.tlk
-# Append from custom file
+; Key: AppendFile0, Value: items.tlk
+; Append from custom file
 AppendFile0=items.tlk
 
 [items.tlk]
-# Key: 0, Value: 100
-# Reads entry 100 from items.tlk, creates token StrRef100
+; Key: 0, Value: 100
+; Reads entry 100 from items.tlk, creates token StrRef100
 0=100
 
-# Key: 1, Value: 101
-# Reads entry 101 from items.tlk, creates token StrRef101
+; Key: 1, Value: 101
+; Reads entry 101 from items.tlk, creates token StrRef101
 1=101
 ```
 
@@ -599,11 +599,11 @@ Support for feminine/localized versions:
 !SourceFile=append.tlk
 !SourceFileF=appendf.tlk
 
-# Key: StrRef0, Value: 0
-# Appends from append.tlk (masculine/English) or appendf.tlk (feminine/Polish)
+; Key: StrRef0, Value: 0
+; Appends from append.tlk (masculine/English) or appendf.tlk (feminine/Polish)
 StrRef0=0
 
-# Key: StrRef1, Value: 1
+; Key: StrRef1, Value: 1
 StrRef1=1
 ```
 
@@ -626,16 +626,16 @@ StrRef1=1
 [TLKList]
 !DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 
-# Key: StrRef200, Value: 0
-# Append greeting line, creates token StrRef0
+; Key: StrRef200, Value: 0
+; Append greeting line, creates token StrRef0
 StrRef200=0
 
-# Key: StrRef201, Value: 1
-# Append quest offer, creates token StrRef1
+; Key: StrRef201, Value: 1
+; Append quest offer, creates token StrRef1
 StrRef201=1
 
-# Key: StrRef202, Value: 2
-# Append refusal response, creates token StrRef2
+; Key: StrRef202, Value: 2
+; Append refusal response, creates token StrRef2
 StrRef202=2
 ```
 
@@ -646,9 +646,9 @@ Then reference these tokens in your DLG file:
 File0=my_npc.dlg
 
 [my_npc.dlg]
-# Entry 0 uses StrRef0 (token created from value 0 above)
-# Entry 1 uses StrRef1 (token created from value 1 above)
-# Entry 2 uses StrRef2 (token created from value 2 above)
+; Entry 0 uses StrRef0 (token created from value 0 above)
+; Entry 1 uses StrRef1 (token created from value 1 above)
+; Entry 2 uses StrRef2 (token created from value 2 above)
 ```
 
 ### Adding Item Descriptions
@@ -661,21 +661,21 @@ File0=my_npc.dlg
 [TLKList]
 !DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 
-# Key: AppendFile0, Value: items.tlk
+; Key: AppendFile0, Value: items.tlk
 AppendFile0=items.tlk
 
 [items.tlk]
-# Key: 0, Value: 10 → Creates token StrRef10
-0=10   # Item name
+; Key: 0, Value: 10 → Creates token StrRef10
+0=10  ; Item name
 
-# Key: 1, Value: 11 → Creates token StrRef11
-1=11   # Item description
+; Key: 1, Value: 11 → Creates token StrRef11
+1=11  ; Item description
 
-# Key: 2, Value: 12 → Creates token StrRef12
-2=12   # Another item name
+; Key: 2, Value: 12 → Creates token StrRef12
+2=12  ; Another item name
 
-# Key: 3, Value: 13 → Creates token StrRef13
-3=13   # Another item description
+; Key: 3, Value: 13 → Creates token StrRef13
+3=13  ; Another item description
 ```
 
 Reference tokens in UTI files:
@@ -685,10 +685,10 @@ Reference tokens in UTI files:
 File0=new_item.uti
 
 [new_item.uti]
-# Key: LocalizedName, Value: StrRef10 (token from items.tlk mapping value 10)
+; Key: LocalizedName, Value: StrRef10 (token from items.tlk mapping value 10)
 LocalizedName=StrRef10
 
-# Key: DescIdentified, Value: StrRef11 (token from items.tlk mapping value 11)
+; Key: DescIdentified, Value: StrRef11 (token from items.tlk mapping value 11)
 DescIdentified=StrRef11
 ```
 
@@ -704,13 +704,13 @@ DescIdentified=StrRef11
 !SourceFile=append_en.tlk
 !SourceFileF=append_de.tlk
 
-# Key: StrRef0, Value: 0
+; Key: StrRef0, Value: 0
 StrRef0=0
 
-# Key: StrRef1, Value: 1
+; Key: StrRef1, Value: 1
 StrRef1=1
 
-# Key: StrRef2, Value: 2
+; Key: StrRef2, Value: 2
 StrRef2=2
 ```
 
@@ -736,11 +736,11 @@ TSLPatcher will use the appropriate file based on game localization.
 **Correct Syntaxes**:
 
 ```ini
-# StrRef syntax: Key can be anything, value must be numeric
+; StrRef syntax: Key can be anything, value must be numeric
 StrRef624=0
 StrRef0=5
 
-# AppendFile syntax: Key starts with "AppendFile", value is filename
+; AppendFile syntax: Key starts with "AppendFile", value is filename
 AppendFile0=file.tlk
 AppendFile1=another.tlk
 ```
@@ -758,15 +758,15 @@ AppendFile1=another.tlk
 **Correct**:
 
 ```ini
-StrRef0=0      # Key: StrRef0, Value: 0
-StrRef1=123    # Key: StrRef1, Value: 123
+StrRef0=0  ; Key: StrRef0, Value: 0
+StrRef1=123  ; Key: StrRef1, Value: 123
 ```
 
 **Incorrect**:
 
 ```ini
-StrRef0=abc    # Value must be numeric
-StrRef=0       # Missing numeric part in key
+StrRef0=abc  ; Value must be numeric
+StrRef=0  ; Missing numeric part in key
 ```
 
 ### Error: "Section [filename] not found"
@@ -778,12 +778,12 @@ StrRef=0       # Missing numeric part in key
 - Create the subsection in the INI if using internal mappings:
 
   ```ini
-  # Key: AppendFile0, Value: myfile.tlk
+  ; Key: AppendFile0, Value: myfile.tlk
   AppendFile0=myfile.tlk
-  
-  # Must create this subsection
+
+  ; Must create this subsection
   [myfile.tlk]
-  # Key: 0, Value: 1
+  ; Key: 0, Value: 1
   0=1
   ```
 
@@ -803,8 +803,8 @@ StrRef=0       # Missing numeric part in key
 **Adding New** (use this):
 
 ```ini
-# Key: StrRef0, Value: 0
-# Appends new entry, creates token StrRef0
+; Key: StrRef0, Value: 0
+; Appends new entry, creates token StrRef0
 StrRef0=0
 ```
 
@@ -834,10 +834,10 @@ StrRef0=0
 **Correct Understanding**:
 
 ```ini
-# Key: StrRef0, Value: 5 → Token: StrRef5 (from value)
+; Key: StrRef0, Value: 5 → Token: StrRef5 (from value)
 StrRef0=5
 
-# Key: StrRef999, Value: 5 → Token: StrRef5 (from value, key doesn't matter)
+; Key: StrRef999, Value: 5 → Token: StrRef5 (from value, key doesn't matter)
 StrRef999=5
 ```
 
@@ -856,14 +856,14 @@ StrRef999=5
 
 ```ini
 [TLKList]
-# Key: StrRef0, Value: 0 → Creates token StrRef0
+; Key: StrRef0, Value: 0 → Creates token StrRef0
 StrRef0=0
 
 [2DAList]
 Table0=spells.2da
 
 [spells.2da]
-# Key: name, Value: StrRef0 (use token from value, not key)
+; Key: name, Value: StrRef0 (use token from value, not key)
 name=StrRef0
 ```
 
@@ -875,28 +875,28 @@ name=StrRef0
 
 ```ini
 [TLKList]
-# Key: AppendFile0, Value: items.tlk
+; Key: AppendFile0, Value: items.tlk
 AppendFile0=items.tlk
 
 [items.tlk]
-# Key: 0, Value: 100 → Token: StrRef100
+; Key: 0, Value: 100 → Token: StrRef100
 0=100
-# Key: 1, Value: 101 → Token: StrRef101
+; Key: 1, Value: 101 → Token: StrRef101
 1=101
-# ... many more entries
+; ... many more entries
 ```
 
 **Less Ideal** (but still works):
 
 ```ini
 [TLKList]
-# Key: StrRef0, Value: 0 → Token: StrRef0
+; Key: StrRef0, Value: 0 → Token: StrRef0
 StrRef0=0
-# Key: StrRef1, Value: 1 → Token: StrRef1
+; Key: StrRef1, Value: 1 → Token: StrRef1
 StrRef1=1
-# Key: StrRef2, Value: 2 → Token: StrRef2
+; Key: StrRef2, Value: 2 → Token: StrRef2
 StrRef2=2
-# ... 200 more lines
+; ... 200 more lines
 ```
 
 ## Best Practices
@@ -915,7 +915,7 @@ StrRef2=2
 - Document token usage in comments:
 
   ```ini
-  # Key: StrRef0, Value: 0 → Creates token StrRef0 for NPC greeting
+  ; Key: StrRef0, Value: 0 → Creates token StrRef0 for NPC greeting
   StrRef0=0
   ```
 
@@ -953,8 +953,8 @@ StrRef2=2
 - Always document in comments which is key vs value:
 
   ```ini
-  # Format: Key=Value
-  # Key: StrRef0 (arbitrary), Value: 0 (functional - creates token StrRef0)
+  ; Format: Key=Value
+  ; Key: StrRef0 (arbitrary), Value: 0 (functional - creates token StrRef0)
   StrRef0=0
   ```
 
@@ -1019,16 +1019,16 @@ StrRef2=2
 **In 2DA files**:
 
 ```ini
-# Key: name, Value: StrRef0
-# Token StrRef0 gets replaced with actual stringref during processing
+; Key: name, Value: StrRef0
+; Token StrRef0 gets replaced with actual stringref during processing
 name=StrRef0
 ```
 
 **In GFF files**:
 
 ```ini
-# Key: LocalizedName, Value: StrRef0
-# Token StrRef0 gets replaced with actual stringref during processing
+; Key: LocalizedName, Value: StrRef0
+; Token StrRef0 gets replaced with actual stringref during processing
 LocalizedName=StrRef0
 ```
 
