@@ -990,29 +990,25 @@ StrRef2=2
 
 ### Processing Flow
 
-```
 1. Parse [TLKList] section
-2. Load source TLK files from !SourceFile/!SourceFileF
+2. Load source TLK files from `!SourceFile`/`!SourceFileF` e.g. `!SourceFile=append.tlk`
 3. For each StrRef entry:
-   - Parse: Key (ignored), Value (source index)
-   - Load entry from source file at Value index
+   - Parse: *Key* (ignored), *Value* (source index)
+   - Load entry from source file at *Value* index
    - Append to dialog.tlk (gets new stringref)
-   - Create token StrRef{value} from Value
-   - Store new stringref in memory_str[value]
+   - Create token StrRef{value} from *Value* to store the new stringref
 4. For each AppendFile entry:
-   - Parse: Key (ignored), Value (filename)
+   - Parse: Key (part after the word 'append' is ignored), *Value* (filename) e.g. `AppendFile0=some_append_contents.tlk`
    - Parse subsection [filename] mappings
    - For each mapping:
-     - Parse: Key (ignored), Value (source index)
-     - Load entry from referenced file at Value index
+     - Parse: *Key* (ignored), *Value* (source index)
+     - Load entry from referenced file at *Value* index
      - Append to dialog.tlk (gets new stringref)
-     - Create token StrRef{value} from Value
-     - Store new stringref in memory_str[value]
+     - Create token StrRef{value} from *Value* to store the new stringref
 5. Tokens are now available for substitution in:
    - [2DAList] sections (2DAMEMORY#=StrRef#)
    - [GFFList] sections (FieldName=StrRef#)
    - [CompileList] scripts (#StrRef# tokens)
-```
 
 ### Token Substitution Examples
 
@@ -1020,16 +1016,46 @@ StrRef2=2
 
 ```ini
 ; Key: name, Value: StrRef0
-; Token StrRef0 gets replaced with actual stringref during processing
+; 'name' in the 2DA would be replaced with the contents of StrRef0 during processing
 name=StrRef0
 ```
 
 **In GFF files**:
 
 ```ini
-; Key: LocalizedName, Value: StrRef0
-; Token StrRef0 gets replaced with actual stringref during processing
+[GFFList]
+File0=my_item.uti
+
+[my_item.uti]
+; Modify root-level field with StrRef token
 LocalizedName=StrRef0
+
+; Modify nested field (2 levels deep)
+Comment(strref)=StrRef1
+
+; Add nested property structure with StrRef usage
+AddField0=new_property
+
+[new_property]
+FieldType=Struct
+Path=PropertyList        ; Level 1: PropertyList
+Label=
+TypeId=7
+AddField0=property_fields
+
+[property_fields]
+FieldType=Struct
+Path=                    ; Level 2: Inherits from PropertyList\{index}\
+Label=CostTable          ; Nested struct within property
+TypeId=0
+AddField0=name_field
+
+[name_field]
+FieldType=ExoLocString
+Path=                    ; Level 3: Inherits full nested path
+Label=Name
+StrRef=StrRef2          ; StrRef token used in nested localized string
+lang0=Custom Property Name
 ```
 
 **In NSS scripts**:

@@ -1,14 +1,14 @@
-# TSLPatcher Documentation
+# [TSLPatcher Documentation](#tslpatcher-documentation)
 
-TSLPatcher v1.2.10b1
+  TSLPatcher v1.2.10b1
 
-ChangeEdit v1.0.5b1
+  ChangeEdit v1.0.5b1
 
-Last changed 2007-09-19
+  Last changed 2007-09-19
 
 <https://lucasforumsarchive.com/thread/149285-tslpatcher-v1210b1-mod-installer>
 
-## Table of Contents
+## [Table of Contents](#table-of-contents)
 
 - [TSLPatcher Documentation](#tslpatcher-documentation)
   - [Table of Contents](#table-of-contents)
@@ -66,9 +66,31 @@ Last changed 2007-09-19
     - [4.4. Failed installation – reverting files](#44-failed-installation--reverting-files)
     - [4.5. Interface strangeness](#45-interface-strangeness)
   - [5. Partial Change History](#5-partial-change-history)
+    - [Change Log for Version 1.2.10b1 (REL)](#change-log-for-version-1210b1-rel)
+    - [Change Log for Version 1.2.9b (REL)](#change-log-for-version-129b-rel)
+    - [Change Log for Version 1.2.8b10 (REL)](#change-log-for-version-128b10-rel)
+    - [Change Log for Version 1.2.8b9 (REL)](#change-log-for-version-128b9-rel)
+    - [Change Log for Version 1.2.8b8 (REL)](#change-log-for-version-128b8-rel)
+    - [Change Log for Version 1.2.8b6 (REL)](#change-log-for-version-128b6-rel)
+    - [Change Log for Version 1.2.8b3 (REL)](#change-log-for-version-128b3-rel)
+    - [Change Log for Version 1.2.8b2 (REL)](#change-log-for-version-128b2-rel)
+    - [Change Log for Version 1.2.8b1 (REL)](#change-log-for-version-128b1-rel)
+    - [Change Log for Version 1.2.8b0 (REL)](#change-log-for-version-128b0-rel)
+    - [Change Log for Version 1.2.7b9 (REL)](#change-log-for-version-127b9-rel)
+    - [Change Log for Version 1.2.7b8 (Unreleased)](#change-log-for-version-127b8-unreleased)
+    - [Change Log for Version 1.2.7b7 (REL)](#change-log-for-version-127b7-rel)
+    - [Change Log for Version 1.2.7b5 (REL)](#change-log-for-version-127b5-rel)
+    - [Change Log for Version 1.2.7b4 (REL)](#change-log-for-version-127b4-rel)
+    - [Change Log for Version 1.2.7b1 (REL)](#change-log-for-version-127b1-rel)
+    - [Change Log for Version 1.2.6b3 (REL)](#change-log-for-version-126b3-rel)
+    - [Change Log for Version 1.2.5a (REL)](#change-log-for-version-125a-rel)
+    - [Change Log for Version 1.2a (REL)](#change-log-for-version-12a-rel)
+    - [Change Log for Version 1.1.7 (REL)](#change-log-for-version-117-rel)
+    - [Change Log for Version 1.1.6 (REL)](#change-log-for-version-116-rel)
+    - [Change Log for Version 1.1.2 (REL)](#change-log-for-version-112-rel)
   - [6. Special Thanks](#6-special-thanks)
 
-## 1. About TSLPatcher
+## [1. About TSLPatcher](#1-about-tslpatcher)
 
 TSLPatcher is a small utility designed to help in applying 3rd party Mods to the
 SWKotORII:The Sith Lords game (though it will work with SWKotOR1 as well). Its primary
@@ -161,7 +183,7 @@ directly in the override folder.
 - It is currently unable to modify files inside BIF format files. Only files located in the
 override folder and ERF or RIM format archive files can be modified.
 
-## 2. Setup Instructions
+## [2. Setup Instructions](#2-setup-instructions)
 
 To use the TSLPatcher as a mod installer, these steps should work for most situations:
 
@@ -240,7 +262,7 @@ parameter that will be used for installation. To allow users to pick between
 different install options within the TSLPatcher application it is recommended
 to use the Setup List/Namespaces.ini configuration instead.
 
-## 3. ChangeEdit
+## [3. ChangeEdit](#3-changeedit)
 
 ChangeEdit is a helper application made to make it a bit easier to configure what the TSLPatcher
 should do with your Mod files. While it will hardly win any awards for user friendliness, it
@@ -343,11 +365,11 @@ override folder.
 #### 3.1.9. Ask for Game folder
 
  This can be used to change how the TSLPatcher determines where the game folder the files
-should be installed into is located. If set to “Ask the user...” an Open Folder dialog box will open
+should be installed into is located. If set to "Ask the user..." an Open Folder dialog box will open
 when installation starts, prompting the user to select their game folder. This is the standard
 behavior.
 
-If you set this to “Look up folder path...” instead, TSLPatcher will attempt to find the game
+If you set this to "Look up folder path..." instead, TSLPatcher will attempt to find the game
 folder automatically by looking in the Windows Registry for it. If it fails to locate the path in
 the registry (which should only happen if the game is not properly installed) it will ask the user
 for the location with an Open Folder dialog box. If you use this setting you should also specify
@@ -666,7 +688,7 @@ Replace check box.
 The Destination box (new in v1.2.5)  allows you to determine where the GFF file is located (if
 modifying existing files) or should be saved (if adding new files). There are two options here:
 
-1) If the Destination box is empty or set to “override” (without the quotation marks), the files will be modified and/or placed in the override folder as before.
+1) If the Destination box is empty or set to "override" (without the quotation marks), the files will be modified and/or placed in the override folder as before.
 
 2) If the Destination box is set to the relative path (within the game folder) and name of an
 
@@ -942,7 +964,7 @@ progress log and the file will be skipped. This might result in the installation
 question doesn't already have what your mod needs.
 
 If you want the resulting NCS file to be installed in the user's override folder, leave the
-Destination box blank or set it to “override” (without the quotation marks). If you want the NCS
+Destination box blank or set it to "override" (without the quotation marks). If you want the NCS
 file to be  saved inside an ERF/MOD/RIM file instead, put the relative path (from the game
 folder) and name of that ERF format file in this box.
 
@@ -1103,7 +1125,7 @@ nwnnsscomp.exe and nwscript.nss in the tslpatchdata folder, not in the individua
 sub-folders. You must use the custom version of nwnnsscomp.exe, modified by
 tk102 for this purpose, or the compilation will not work.
 
-## 4. Troubleshooting
+## [4. Troubleshooting](#4-troubleshooting)
 
 Here are some problems that I have gotten a bunch of questions about, that I can remember at
 the moment. If there are other problems that might be worth addressing here, please let me
@@ -1151,13 +1173,14 @@ Me: This is "normal". Sorry, it's the best I can do in my spare time when having
 years old RADevelopment environment (purchasing newer versions of Delphi is just too
 expensive.) and it's too much work to switch to another environment/language at this point.  :)
 
-## 5. Partial Change History
+## [5. Partial Change History](#5-partial-change-history)
 
 This list is rather incomplete since I have a tendency of forgetting to write down what I'm
 doing. And since this has grown way beyond what I initially had planned for it, I didn't bother
 writing change notes when doing the earliest versions. :)
 
-**Change Log for Version 1.2.10b1 (REL):**
+### [Change Log for Version 1.2.10b1 (REL)](#change-log-for-version-1210b1-rel)
+
 2007-09-19
 Fixed a bug/oversight with ExoLocString field substrings containing linefeeds
 or carriage return characters when patching GFF format files. Earlier the INI
@@ -1173,25 +1196,29 @@ The quick brown fox
 
 jumps over the lazy dog
 
-**Change Log for Version 1.2.9b (REL):**
+### [Change Log for Version 1.2.9b (REL)](#change-log-for-version-129b-rel)
+
 2007-08-13
 Changed behavior when adding new fields to a GFF field if a field with that
 label and data type already exist at that location in the GFF file. TSLPatcher will
 now modify the existing field to have the value the new field would have
 gotten, instead of just skipping the file like before. Requested by Kristy Kistic.
 
-**Change Log for Version 1.2.8b10 (REL):**
+### [Change Log for Version 1.2.8b10 (REL)](#change-log-for-version-128b10-rel)
+
 2006-12-10
 Fixed a bug hopefully making the Require file checks work reliably all the time,
 this time. Thanks to Darkkender for pointing this out.
 
-**Change Log for Version 1.2.8b9 (REL):**
+### [Change Log for Version 1.2.8b9 (REL)](#change-log-for-version-128b9-rel)
+
 2006-12-10
 Fixed a bug where the "required file" checks were not done when the patcher
 was running a config from a namespaces list and the install destination was set
 to be read from the Registry.
 
-**Change Log for Version 1.2.8b8 (REL):**
+### [Change Log for Version 1.2.8b8 (REL)](#change-log-for-version-128b8-rel)
+
 2006-12-02
 Fixed two bugs that sneaked into the previous version that would cause the
 TSLPatcher to stop installation into games where the dialog.tlk file was write
@@ -1199,7 +1226,8 @@ protected, and where installation would abort with an error when copying a
 2DA line and using a high() token to assign a new value to a column on the
 copied row.
 
-**Change Log for Version 1.2.8b6 (REL):**
+### [Change Log for Version 1.2.8b6 (REL)](#change-log-for-version-128b6-rel)
+
 2006-10-03
 Fixed bug where the Backup folder might not yet have been created when
 backing up files from the Install List, after the list was moved to earlier in the
@@ -1251,7 +1279,8 @@ StringTable instead of having them in the code. While this makes the
 application marginally larger it makes it easier to translate  it to other
 languages, if so desired.
 
-**Change Log for Version 1.2.8b3 (REL):**
+### [Change Log for Version 1.2.8b3 (REL)](#change-log-for-version-128b3-rel)
+
 2006-08-28
 Hopefully made workaround for bug that caused the main window panel to be
 resized larger than the window itself, pushing the Exit/Start buttons and the
@@ -1261,14 +1290,16 @@ Fixed version of nwnnsscomp (0.03) that should not crash when compiling
 scripts with include files under some circumstances. Huge thanks to tk102 for
 taking time to do this fix.
 
-**Change Log for Version 1.2.8b2 (REL):**
+### [Change Log for Version 1.2.8b2 (REL)](#change-log-for-version-128b2-rel)
+
 2006-08-23
 Fixed bug in the RIM handler which prevented saved RIMs from being loaded
 
 properly by the game (though KotorTool and ERFEdit could load them fine).
 Apparently there was an error in the RIM spec...
 
-**Change Log for Version 1.2.8b1 (REL):**
+### [Change Log for Version 1.2.8b1 (REL)](#change-log-for-version-128b1-rel)
+
 2006-08-09
 Changed the InstallList functionality to allow installing files into ERF/RIM
 archives as well, and not just folders within the game folder. This destination is
@@ -1282,7 +1313,7 @@ to copy.) These keys are added to the sections for the file they should affect.
 This is not yet added to ChangeEdit but must be added by hand in the INI file
 for now.
 
-Added a “configuration summary” button to the main TSLPatcher window,
+Added a "configuration summary" button to the main TSLPatcher window,
 allowing the user to view  a brief overview of which files the TSLPatcher is set
 up to modify, and other relevant info, before deciding whether to proceed with
 installation.
@@ -1290,7 +1321,8 @@ installation.
 Various fixes to bugs I discovered that slipped through the testing with the
 rather substantial changed made in version 1.2.8b0.
 
-**Change Log for Version 1.2.8b0 (REL):**
+### [Change Log for Version 1.2.8b0 (REL)](#change-log-for-version-128b0-rel)
+
 2006-08-06
 Changed how the ERF/RIM insertion of GFF and NCS files work to make it a
 bit more useful. It'll now work directly with such files located in the game
@@ -1305,31 +1337,33 @@ different install phases now run in this order: TLK Appending, Install List,
 
 Extended the ERF insertion functionality to support RIM format files as well.
 
-**Change Log for Version 1.2.7b9 (REL):**
+### [Change Log for Version 1.2.7b9 (REL)](#change-log-for-version-127b9-rel)
+
 2006-07-23
-Added new value keyword to the “Add GFF Field” sections. If “!FieldPath” is
+Added new value keyword to the "Add GFF Field" sections. If "!FieldPath" is
 assigned to a 2DAMEMORY# token there, the full path+name of that field will be
 stored in the token.
 
-Modified the “Modify GFF Field” section to allow using 2DAMEMORY#
+Modified the "Modify GFF Field" section to allow using 2DAMEMORY#
 tokens as field keys. Unlike other sections, values cannot be assigned to a
 2DAMEMORY token here. Assigning a value to a 2DAMEMORY# token here
 will not store the value in the token, but rather insert it into the field whose
 path+name is stored in the token. This and the above change should allow
 inserting new branches into DLG files.
 
-Updated ChangeEdit's “New GFF Field” editor with a FieldPath token input
+Updated ChangeEdit's "New GFF Field" editor with a FieldPath token input
 
-box, and modified the “Modify GFF Field” panel list to show both Added and
+box, and modified the "Modify GFF Field" panel list to show both Added and
 Modified fields and the ability to re-arrange them (since modifiers with tokens
 as keys must always come below the Add Field section in which they are set).
 
-**Change Log for Version 1.2.7b8 (Unreleased):**
+### [Change Log for Version 1.2.7b8 (Unreleased)](#change-log-for-version-127b8-unreleased)
+
 2006-07-20
 The main TSLPatcher window now shows the installation path both when
 reading it from the registry and when then user has selected it.
 
-Added a “!SourceFile” special key to all sections except TLK and 2DA, which
+Added a "!SourceFile" special key to all sections except TLK and 2DA, which
 allows specifying the name of the file that should be used as a blueprint if it
 needs to be copied to the installation destination. The file will be renamed to
 the section name when being installed, this is just to allow different install
@@ -1340,19 +1374,21 @@ Added Open dialog box buttons to allow selecting an INI and RTF file in the
 Setup List editor in ChangeEdit, instead of having to type the names in
 manually.
 
-**Change Log for Version 1.2.7b7 (REL):**
+### [Change Log for Version 1.2.7b7 (REL)](#change-log-for-version-127b7-rel)
+
 2006-07-08
 Some improvements to the user interface of ChangeEdit. The
-“ExclusiveColumn” key now has a text box of its own and is not added to the
+"ExclusiveColumn" key now has a text box of its own and is not added to the
 column list. Column labels are now loaded into the dropdown boxed in the
 Add/Copy 2da line editors automatically if the 2da file exists in the same folder
 as the changes.ini file (usually tslpatchdata). Fixed TSLPatcher to display the
-folder installation will be made to in the statusbar if the “Let user select” option
-is not set. Modified TSLPatcher to allow the “ExclusiveColumn” key to occur
+folder installation will be made to in the statusbar if the "Let user select" option
+is not set. Modified TSLPatcher to allow the "ExclusiveColumn" key to occur
 anywhere in a 2da modifier section, not just at the top, to eliminate a potential
 source for errors.
 
-**Change Log for Version 1.2.7b5 (REL):**
+### [Change Log for Version 1.2.7b5 (REL)](#change-log-for-version-127b5-rel)
+
 2006-05-28
 Added option for the Patcher to look up the game folder locations in the
 Registry instead of asking the user for the location. Two new keys under the
@@ -1360,19 +1396,22 @@ Registry instead of asking the user for the location. Two new keys under the
 game paths will be looked up in the registry. If the LookupGameNumber key is set
 to 1 the path to KotOR1 will be looked up, if set to 2 KotOR2:TSL will be used.
 
-**Change Log for Version 1.2.7b4 (REL):**
+### [Change Log for Version 1.2.7b4 (REL)](#change-log-for-version-127b4-rel)
+
 2006-05-11
 Fixed most problems related with multiple setups and processing and
 recompiling scripts. Made changes to make the TSLPatcher work better with
 the custom version of nwnnsscomp that tk102 kindly provided.
 
-**Change Log for Version 1.2.7b1 (REL):**
+### [Change Log for Version 1.2.7b1 (REL)](#change-log-for-version-127b1-rel)
+
 2006-04-29
 Added support for multiple configuration files and a somewhat user-friendly
 interface to choose which set to use. This allows for creating mod installers
 with multiple installation options.
 
- **Change Log for Version 1.2.6b3 (REL):**
+### [Change Log for Version 1.2.6b3 (REL)](#change-log-for-version-126b3-rel)
+
 2006-03-09
 Added a section for modifying SSF soundset files to assign dynamic StrRef
 values to its sound entries.
@@ -1386,7 +1425,8 @@ Updated ChangeEdit with a GFF Compare function and a button to copy
 existing 2DA modifiers. Lots of varying interface improvements (I hope)  have
 also been made in ChangeEdit to make it less annoying to use.
 
- **Change Log for Version 1.2.5a (REL):**
+### [Change Log for Version 1.2.5a (REL)](#change-log-for-version-125a-rel)
+
  2006-02-03
 Added primitive support for adding modified GFF files and recompiled NCS
 files to ERF archive files.
@@ -1398,8 +1438,9 @@ Fixed bug preventing compilation of scripts using include files.
 Modified CompileList functionality to allow TSLPatcher to modify include files
 and not just compilable scripts.
 
- **Change Log for Version 1.2a (REL):**
- 2006-01-09
+### [Change Log for Version 1.2a (REL)](#change-log-for-version-12a-rel)
+
+2006-01-09
  Updated Patcher to use the new GFF Class for all GFF operations.
 
  2006-01-10
@@ -1435,7 +1476,8 @@ exists in the override folder.
 Made Patcher show nwnnsscomp.exe output in the progress log if the
 LogLevel is set to 4 (Verbose) to help with debugging.
 
-**Change Log for Version 1.1.7 (REL):**
+### [Change Log for Version 1.1.7 (REL)](#change-log-for-version-117-rel)
+
  2005-08-23
 Added support for high() token when assigning a RowLabel to
 
@@ -1450,7 +1492,8 @@ filename that file must exist in the override folder in order for
 
 message found in the "RequiredMsg" key.
 
-**Change Log for Version 1.1.6 (REL):**
+### [Change Log for Version 1.1.6 (REL)](#change-log-for-version-116-rel)
+
  2005-07-31
 Added fallback plaintext logging since it seems calling RTF a
 
@@ -1458,7 +1501,8 @@ Added fallback plaintext logging since it seems calling RTF a
 
 Add a "PlaintextLog" key under "Settings" in the INI to use it.
 
- **Change Log for Version 1.1.2: (REL):**
+### [Change Log for Version 1.1.2 (REL)](#change-log-for-version-112-rel)
+
  2005-06-07
 Added "ExclusiveColumn" key to Add2daLine() and Copy2daLine()
 
@@ -1507,7 +1551,7 @@ Put in a simple filter to not allow the File Installer to overwrite the
 
 game EXE files or the dialog.tlk file directly.
 
-## 6. Special Thanks
+## [6. Special Thanks](#6-special-thanks)
 
 A very big thanks to tk102 (of the starwarsknights.com forums) for providing a modified
 version of the nwnnsscomp.exe script compiler (originally created by Edward T. Smith
