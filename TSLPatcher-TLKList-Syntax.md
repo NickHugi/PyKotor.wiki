@@ -6,35 +6,55 @@ The `[TLKList]` section in TSLPatcher's changes.ini file enables you to modify T
 
 TSLPatcher was designed by Stoffe with an **append-only philosophy** for TLK modifications. This design maximizes mod compatibility by non-destructively adding new entries to the end of `dialog.tlk`, allowing multiple mods to safely coexist without conflicts.
 
+## Benefits of TLK Modification
+
+TSLPatcher's TLK modification system provides several key advantages:
+
+- **Avoid distributing large files**: The `dialog.tlk` file is approximately 10 MB. Instead of distributing the entire modified file, TSLPatcher allows you to add only your new entries, significantly reducing mod file size.
+
+- **Memory system integration**: TSLPatcher keeps StrRefs of newly added entries in memory, allowing you to insert those StrRefs into 2DA and GFF files as needed. For example, if you add the name of a new force power to `dialog.tlk`, TSLPatcher can memorize the StrRef the name string ended up as, and insert that value into the "name" column in `spells.2da`.
+
+- **Cross-section token usage**: StrRef tokens created in `[TLKList]` can be used throughout other sections:
+  - In `[2DAList]` to assign stringrefs to 2DA cells
+  - In `[GFFList]` to assign stringrefs to GFF fields (including ExoLocString fields)
+  - In `[CompileList]` scripts where `#StrRef#` tokens are replaced during compilation
+  - In `[SSFList]` to assign stringrefs to soundset entries
+
 ## Glossary
 
 - **TLK (Talk Table)**: Binary file format storing text strings and voiceover references. The primary file is `dialog.tlk`.
 
-- **StringRef (StrRef)**: A numeric identifier/index for an entry in a TLK file. StringRefs start at 0 and increment sequentially. Example: StringRef 12345 refers to the 12346th entry in a TLK file.
+- **StringRef (StrRef)**: Short for "String Reference", this is a numeric identifier/index for an entry in a TLK file. StringRefs start at 0 and increment sequentially. Example: StringRef 12345 refers to the 12346th entry in a TLK file. The StrRef is the identifier number that the game engine uses to retrieve text strings from `dialog.tlk`.
 
-- **Key**: The left side of the `=` symbol in an INI entry. In `[TLKList]`, keys like `StrRef0`, `StrRef1`, or `AppendFile0` are primarily arbitrary identifiers used to satisfy INI format requirements.
+- **Key**: The left side of the `=` symbol in an INI entry (e.g., `StrRef0`, `AppendFile0`)
 
-- **Value**: The right side of the `=` symbol in an INI entry. In `[TLKList]`, values specify the actual functional parameters (e.g., which StrRef index to read from `append.tlk`).
+- **Value**: The right side of the `=` symbol in an INI entry. In `[TLKList]`, values specify the index into TLK source files to read from.
 
-- **Token**: A placeholder like `StrRef0` or `StrRef42004` that gets replaced with an actual StringRef during patching. Tokens are dynamically created from the **value** (right side), not the key (left side).
+- **Token**: A placeholder like `StrRef0` or `StrRef1` that gets replaced with an actual StringRef during patching.
 
 - **Append**: Non-destructive operation that adds new entries to the end of `dialog.tlk`. This is TSLPatcher's primary and recommended method.
 
 - **Replace**: Destructive operation that overwrites existing entries in `dialog.tlk`. **Should ONLY be used for fixing grammar, spelling, or typographical errors in existing game content.** See [Replace Functionality Warning](#replace-functionality-warning) for details.
 
-- **append.tlk**: Default source file containing new strings to append. Located in `tslpatchdata` folder.
+- **append.tlk**: Default source file containing new strings to append. Created using TalkEd.exe (see [Creating TLK Files](#creating-tlk-files)). Located in `tslpatchdata` folder.
 
-- **dialog.tlk**: The game's main TLK file containing all in-game text. Modified files are written to the game's override or root directory.
+- **appendf.tlk**: Feminine/non-English localized version of `append.tlk`. Used exclusively for KotOR1 Polish localization. Must have exactly the same number of entries as `append.tlk`. See [Localized Versions](#localized-versions) for details.
+
+- **dialog.tlk**: The game's main TLK file containing all in-game text (typically ~10 MB). Modified files are written to the game's root directory (not override folder). TSLPatcher allows you to add new entries without distributing the entire large file.
 
 ## Table of Contents
 
 - [Glossary](#glossary)
+- [Benefits of TLK Modification](#benefits-of-tlk-modification)
 - [Replace Functionality Warning](#replace-functionality-warning)
+- [Creating TLK Files](#creating-tlk-files)
 - [Basic Structure](#basic-structure)
 - [Configuration Keys](#configuration-keys)
 - [Entry Syntax](#entry-syntax)
+  - [How Token Creation Works](#how-token-creation-works)
   - [StrRef Entries](#strref-entries)
   - [AppendFile Syntax](#appendfile-syntax)
+- [Localized Versions](#localized-versions)
 - [Memory System](#memory-system)
 - [Processing Order](#processing-order)
 - [File Structure](#file-structure)
@@ -79,6 +99,45 @@ TSLPatcher was designed by Stoffe to be **append-only** for TLK modifications. T
 
 **For all new content, always use the append-based syntaxes described in [Entry Syntax](#entry-syntax).**
 
+## Creating TLK Files
+
+To use custom dialog.tlk entries in your mod, you must create source TLK files containing your new strings:
+
+### Using TalkEd.exe
+
+1. **Create a new TLK file**: Use TalkEd.exe (a TLK editor tool) to create a new TLK file
+2. **Add your entries**: Add all your new text strings and voiceover sound references to this file
+3. **Save as append.tlk**: Name the file exactly `append.tlk` (case-sensitive)
+4. **Place in tslpatchdata**: Save `append.tlk` in the `tslpatchdata` folder
+
+### Localized Versions (KotOR1 Polish only)
+
+If you are using a non-English version of KotOR1 that has a `dialogf.tlk` file (Polish localization), you must also:
+
+1. **Create appendf.tlk**: Create a new file with the feminine form of your strings
+2. **Name it appendf.tlk**: Must be named exactly `appendf.tlk` (case-sensitive)
+3. **Match entry count**: **`appendf.tlk` must have exactly the same number of entries as `append.tlk`**
+4. **Matching indices**: Each index in `appendf.tlk` should correspond to the same index in `append.tlk`
+5. **Handle missing forms**: If a string has no specific feminine form, put the same text in both files
+
+**Important**: The entry count must match exactly. If `append.tlk` has 100 entries, `appendf.tlk` must also have exactly 100 entries, even if some are identical between the two files.
+
+### Using ChangeEdit (Optional)
+
+The ChangeEdit application provides a user-friendly GUI interface for configuring TLK entries without manually editing the INI file:
+
+1. **Open append.tlk**: In ChangeEdit, navigate to the "TLK Entries" section in the tree view
+2. **Load file**: Press the "Open append.tlk file..." button on top of the right list
+3. **View entries**: This lists all your custom text entries in the list to the right
+4. **Select entries**: Select an entry you wish TSLPatcher to add to `dialog.tlk`
+5. **Add to list**: Press the left arrow icon (←) to add the entry to the list on the left
+6. **Token creation**: Take note of the value in the left column, which should look like `StrRef0` for the first entry, with an incrementing number (`StrRef1`, `StrRef2`, etc.) for each subsequent entry
+7. **Use tokens**: This token (e.g., `StrRef0`) is what you'll use in the 2DA and GFF sections to assign the resulting StrRef value to a 2DA cell or GFF field
+
+**Manual Editing**: While ChangeEdit provides a GUI interface, you can also edit the `changes.ini` file directly with any text editor (Notepad, VS Code, etc.). The INI format is plain text and human-readable.
+
+**Important**: When using ChangeEdit, always verify the generated INI entries match your expectations, especially for token names and entry indices.
+
 ## Basic Structure
 
 ```ini
@@ -102,9 +161,8 @@ AppendFile0=custom_entries.tlk
 
 **Key Points:**
 
-- **Keys (left side)**: `StrRef0`, `StrRef1`, `AppendFile0` - These are arbitrary identifiers
-- **Values (right side)**: `0`, `1`, `10`, `11` - These specify which StrRef indices to read from source files
 - All examples use **append** operations - the recommended approach
+- Values specify which StrRef indices to read from source files
 
 ## Configuration Keys
 
@@ -137,7 +195,8 @@ AppendFile0=custom_entries.tlk
 - **Type**: String (filename)
 - **Default**: `appendf.tlk`
 - **Description**: Name of the TLK file to use for feminine/non-English localized versions (exclusively KotOR1 Polish)
-- **Note**: Must have exactly the same number of entries as `!SourceFile`, text/sound at each index maps directly.
+- **Version Added**: 1.2.8b6
+- **Note**: Must have exactly the same number of entries as `!SourceFile`. Each index in `appendf.tlk` maps directly to the same index in `append.tlk`. If a string has no specific feminine form, put the same text in both files.
 - **Example**: `!SourceFileF=my_strings_f.tlk`
 
 ### Unsupported Keys
@@ -154,24 +213,15 @@ The `[TLKList]` section supports two primary entry syntax patterns, both using *
 1. **StrRef Entries** - Append from the default source file (`append.tlk`)
 2. **AppendFile Syntax** - Append from custom TLK files with flexible mappings
 
-### Understanding Key vs Value
+### How Token Creation Works
 
-**Critical Understanding**: In INI files, entries follow the format `key=value`.
+**Important**: Tokens are created from the **value** (the number on the right side of `=`). For `StrRef<number>=<number>` entries, the number in the key and value must match, and this matching number determines the token name.
 
-- **Key (left side of `=`)** - In `[TLKList]`, keys like `StrRef0`, `StrRef42004`, or `AppendFile0` are primarily **arbitrary identifiers** used to satisfy INI format requirements. TSLPatcher ignores the specific key value for token creation.
+- `StrRef0=0` creates token `StrRef0` (reads index 0 from `append.tlk`)
+- `StrRef5=5` creates token `StrRef5` (reads index 5 from `append.tlk`)
+- For AppendFile subsections, `10=10` creates token `StrRef10` (reads index 10 from the source TLK)
 
-- **Value (right side of `=`)** - This is the **actual functional parameter**. For StrRef entries, the value specifies which StrRef index to read from `append.tlk`. The token name is dynamically created from this value.
-
-**Example Breakdown:**
-
-```ini
-StrRef42004=0
-```
-
-- **Key**: `StrRef42004` (arbitrary - ignored by TSLPatcher)
-- **Value**: `0` (functional - specifies reading entry 0 from `append.tlk`)
-- **Result**: Token created is `StrRef0` (from the **value**, not the key)
-- **Action**: Entry 0 from `append.tlk` is appended to `dialog.tlk`, creating a new stringref
+The token name `StrRef<number>` is created from the matching number, and this token stores the new stringref that gets appended to `dialog.tlk` for use in other sections.
 
 ### StrRef Entries
 
@@ -180,55 +230,29 @@ StrRef42004=0
 **Syntax**:
 
 ```ini
-StrRef<arbitrary_key>=<source_index>
+StrRef<number>=<number>
 ```
 
 **Parameters**:
 
-- **Key (left side)**: `<arbitrary_key>` - An arbitrary identifier. Can be any value (e.g., `StrRef0`, `StrRef42004`, `StrRefABC`). TSLPatcher ignores this value for token creation.
-- **Value (right side)**: `<source_index>` - The StrRef index in `append.tlk` (or `!SourceFile`) to read from. This is the **actual functional value** that determines what gets appended.
+- `<number>` - The index into `append.tlk` (or `!SourceFile`) to read from. This number must match in both the key and value.
 
 **Behavior**:
 
-- **Appends** a new entry to the **end** of `dialog.tlk` (non-destructive)
-- Reads text and sound from `append.tlk` at index `<source_index>` (the value)
+- Appends a new entry to the end of `dialog.tlk` (non-destructive)
+- Reads text and sound from `append.tlk` at the specified index
 - The new entry receives the next available stringref automatically
-- Creates token `StrRef{source_index}` dynamically (token number comes from the **value**, not the key)
+- Creates token `StrRef<number>` from the matching number (see [How Token Creation Works](#how-token-creation-works))
 - Stores that new stringref in memory for use in other sections via the token
-
-**Token Creation Explained**:
-
-The token name is created from the **value** (right side), not the key (left side):
-
-```ini
-StrRef0=0      → Appends entry 0, creates token StrRef0 (from value 0)
-StrRef0=5     → Appends entry 5, creates token StrRef5 (from value 5)
-StrRef42004=0 → Appends entry 0, creates token StrRef0 (from value 0, key ignored)
-```
 
 **Examples**:
 
 ```ini
 [TLKList]
-; Key: StrRef0, Value: 0
-; Reads entry 0 from append.tlk, appends to dialog.tlk, creates token StrRef0
-StrRef0=0
-
-; Key: StrRef1, Value: 1
-; Reads entry 1 from append.tlk, appends to dialog.tlk, creates token StrRef1
-StrRef1=1
-
-; Key: StrRef42004, Value: 0
-; Reads entry 0 from append.tlk (again), appends to dialog.tlk, creates token StrRef0
-; Note: The key (42004) is ignored - token comes from value (0)
-StrRef42004=0
+StrRef0=0  ; Reads index 0 from append.tlk, creates token StrRef0
+StrRef1=1  ; Reads index 1 from append.tlk, creates token StrRef1
+StrRef2=2  ; Reads index 2 from append.tlk, creates token StrRef2
 ```
-
-**Design Rationale**:
-
-- The key is arbitrary to allow flexible naming without requiring `append.tlk` entries to be in a specific order
-- The value determines token creation, enabling predictable token names regardless of key choice
-- This design supports mod compatibility by avoiding hard-coded stringref dependencies
 
 ### AppendFile Syntax
 
@@ -237,13 +261,12 @@ StrRef42004=0
 **Syntax**:
 
 ```ini
-AppendFile<arbitrary_number>=<tlk_filename>
+AppendFile<anything>=<tlk_filename>
 ```
 
 **Parameters**:
 
-- **Key (left side)**: `AppendFile<arbitrary_number>` - An arbitrary identifier. The `<number>` can be any value (e.g., `0`, `1`, `42004`, `ABC`). Everything after "AppendFile" until `=` is ignored by the parser.
-- **Value (right side)**: `<tlk_filename>` - Name of a TLK file in the source folder OR name of a subsection in the INI
+- `<tlk_filename>` - Name of a TLK file in the source folder OR name of a subsection in the INI
 
 **Behavior**:
 
@@ -262,50 +285,53 @@ StrRef<token_identifier>=StrRef<source_index>  ; Alternative explicit syntax
 
 **Subsection Parameters**:
 
-- **Key (left side)**: `<token_identifier>` - An arbitrary identifier for token creation. Can be numeric or use `StrRef` prefix.
-- **Value (right side)**: `<source_index>` - The StrRef index in the source TLK file to read from. Token `StrRef{source_index}` is created from this value.
+- `<source_index>` - The index into the source TLK file to read from. Token `StrRef{source_index}` is created from this value. The number in the key should match the number in the value for clarity.
 
 **Examples**:
 
 ```ini
 [TLKList]
-; Key: AppendFile0, Value: planets.tlk
-; Creates subsection [planets.tlk] for mappings
-AppendFile0=planets.tlk
+AppendFile0=planets.tlk  ; Creates subsection [planets.tlk] for mappings
 
 [planets.tlk]
-; Key: 0, Value: 10
-; Reads entry 10 from planets.tlk, appends to dialog.tlk, creates token StrRef10
-0=10
-
-; Key: 1, Value: 11
-; Reads entry 11 from planets.tlk, appends to dialog.tlk, creates token StrRef11
-1=11
-
-; Key: StrRef2, Value: StrRef12 (alternative syntax)
-; Reads entry 12 from planets.tlk, appends to dialog.tlk, creates token StrRef12
-; Note: The "StrRef" prefix in the key is optional and ignored
-StrRef2=StrRef12
+10=10  ; Reads index 10, creates token StrRef10
+11=11  ; Reads index 11, creates token StrRef11
+12=12  ; Reads index 12, creates token StrRef12 (alternative: StrRef12=StrRef12)
 ```
 
 **Important Notes**:
 
-- The `<number>` in `AppendFile<number>` is arbitrary and ignored (everything after "AppendFile" until `=` is discarded)
-- After "AppendFile", everything until the next equals sign is ignored
-- You can use `AppendFile0`, `AppendFile1`, `MyAppendFile`, etc. - it all works the same
-- The subsection `[planets.tlk]` can define mappings using either numeric indices or `StrRef` syntax
-- Token names come from the **value** (right side) of subsection mappings, not the key
+- The `<anything>` in `AppendFile<anything>` is arbitrary and ignored
+- The subsection `[planets.tlk]` can define mappings using numeric indices or `StrRef` syntax
 
-**Mapping Explanation**:
+## Localized Versions
+
+### KotOR1 Polish Localization
+
+KotOR1 Polish edition uses both `dialog.tlk` and `dialogf.tlk` files. If your mod supports this localization:
+
+1. **Create both files**: Create `append.tlk` (masculine/standard) and `appendf.tlk` (feminine/localized)
+2. **Match entry counts**: Both files must have exactly the same number of entries
+3. **Map indices**: Entry at index 0 in `append.tlk` corresponds to index 0 in `appendf.tlk`
+4. **Handle duplicates**: If a string doesn't have a feminine form, use the same text in both files
+
+### Configuration
 
 ```ini
-[planets.tlk]
-0=10  ; Key: 0 (arbitrary), Value: 10 (functional)
-          ; Result: Reads entry 10 from planets.tlk, creates token StrRef10
-50000=10  ; Key: 50000 (arbitrary), Value: 10 (functional)
-          ; Result: Reads entry 10 from planets.tlk, creates token StrRef10
-          ; Note: Same result as above - key doesn't matter
+[TLKList]
+!SourceFile=append.tlk
+!SourceFileF=appendf.tlk
+StrRef0=0
+StrRef1=1
 ```
+
+When TSLPatcher processes entries, it automatically uses `appendf.tlk` when the target game has `dialogf.tlk` present.
+
+### Non-English Localization Notes
+
+- **KotOR2**: Does not use `dialogf.tlk` - only `dialog.tlk` is used
+- **Other Languages**: Currently only KotOR1 Polish uses the dual-TLK system
+- **Entry Matching**: The strict requirement for matching entry counts ensures proper localization mapping
 
 ## Memory System
 
@@ -320,24 +346,12 @@ memory.memory_str[token_identifier] = new_stringref
 
 **Behavior**:
 
-- For **append** operations: Stores the new stringref that was added, mapped to the token identifier
-- Token identifier is created from the **value** (right side) used in the entry
+- For **append** operations: Stores the new stringref that was added, mapped to the token identifier (see [How Token Creation Works](#how-token-creation-works))
 - For **replace** operations: Memory is not typically stored (no need since stringref is static)
 
 ### Token Creation from Values
 
-`StrRef#` variables are created dynamically from the **values** (right side) of each `[TLKList]` entry, not the keys.
-
-**Example**:
-
-```ini
-[TLKList]
-; Key: StrRef42004, Value: 0
-; Token created: StrRef0 (from value 0, not key 42004)
-StrRef42004=0
-```
-
-After this entry is processed, `StrRef0` is available for use in other sections like `[2DAList]`.
+Tokens are created from the matching number in both the key and value. See [How Token Creation Works](#how-token-creation-works) for details. After processing, tokens are available for use in other sections like `[2DAList]`, `[GFFList]`, and `[CompileList]`.
 
 ### Using TLK Memory in Other Sections
 
@@ -345,38 +359,30 @@ After this entry is processed, `StrRef0` is available for use in other sections 
 
 ```ini
 [TLKList]
-; Key: StrRef0, Value: 0
-; Appends entry 0 from append.tlk, creates token StrRef0
-StrRef0=0
+StrRef0=0  ; Creates token StrRef0
 
 [2DAList]
 Table0=spells.2da
 
 [spells.2da]
 AddRow0=new_spell
-; Store the stringref in 2DA memory for cross-file use
-2DAMEMORY0=StrRef0
+2DAMEMORY0=StrRef0  ; Store stringref in 2DA memory for cross-file use
 
 [new_spell]
-; Use the TLK stringref token in the spell name
-; Key: name, Value: StrRef0 (token gets replaced with actual stringref)
-name=StrRef0
+name=StrRef0  ; Token gets replaced with actual stringref
 ```
 
 **In GFF files**:
 
 ```ini
 [TLKList]
-; Key: StrRef0, Value: 0
-; Appends entry 0 from append.tlk, creates token StrRef0
-StrRef0=0
+StrRef0=0  ; Creates token StrRef0
 
 [GFFList]
 File0=item.uti
 
 [item.uti]
-; Key: LocalizedName, Value: StrRef0 (token gets replaced with actual stringref)
-LocalizedName=StrRef0
+LocalizedName=StrRef0  ; Token gets replaced with actual stringref
 ```
 
 **In NSS Scripts (CompileList)**:
@@ -391,10 +397,30 @@ void main() {
 
 ## Processing Order
 
-The TLKList section is processed very early in the patching pipeline:
+### TSLPatcher Execution Order
+
+In **TSLPatcher v1.2.8 and later**, the TLKList section is processed **first** in the patching pipeline (before InstallList):
 
 ```text
-Execution Order:
+TSLPatcher Execution Order (v1.2.8+):
+1. [TLKList]         - Add TLK entries (append operations)
+2. [InstallList]     - Copy files to installation
+3. [2DAList]         - Add/Modify 2DA entries
+4. [GFFList]         - Add/Modify GFF entries
+5. [CompileList]     - Compile NSS scripts (replaces #StrRef# tokens)
+6. [SSFList]         - Modify soundset files
+```
+
+**Note**: In TSLPatcher v1.2.8b0 (2006-08-06), the processing order was changed so that TLK Appending happens before Install List. According to the official change log, this allows ERF/MOD/RIM files to be placed in their proper locations before GFF and script compilation sections run, so modified files can be saved into those archive files.
+
+**Older TSLPatcher versions** (before 1.2.8) processed InstallList before TLKList.
+
+### HoloPatcher Execution Order
+
+**HoloPatcher** (a modern Python drop-in replacement for TSLPatcher) uses a **different execution order**:
+
+```text
+HoloPatcher Execution Order:
 1. [InstallList]     - Copy files to installation
 2. [TLKList]         - Add TLK entries (append operations) ← HERE
 3. [2DAList]         - Add/Modify 2DA entries
@@ -404,7 +430,22 @@ Execution Order:
 7. [SSFList]         - Modify soundset files
 ```
 
-**Critical Timing**:
+**Important Compatibility Note**: This is a **backwards-compatible discrepancy** between TSLPatcher and HoloPatcher. HoloPatcher processes InstallList before TLKList to allow users to install a base `dialog.tlk` file (or other files) via InstallList, which can then be modified by TLK appending operations. This order provides greater flexibility for mod workflows.
+
+### Analysis: Order Comparison
+
+**TSLPatcher's reasoning** (TLKList → InstallList):
+
+- Allows ERF/MOD/RIM files to be placed before GFF/Compile sections that save into them
+
+**HoloPatcher's reasoning** (InstallList → TLKList):
+
+- ✅ **More flexible**: Users can install a custom base `dialog.tlk` file via InstallList, then TLK appending modifies it
+- ✅ **Better for testing**: Allows installing known-good TLK files before appending new entries
+- ✅ **Preserves dependencies**: TLK entries are still processed before 2DA/GFF/Compile/SSF sections that reference them
+- ✅ **More intuitive**: File installation happens first, then modifications are applied
+
+**Critical Timing** (applies to both TSLPatcher and HoloPatcher):
 
 - TLK entries are added to the destination target `dialog.tlk` **before** 2DA and GFF modifications
 - This ensures stringrefs/tlk entries are available when referenced by other sections
@@ -429,6 +470,12 @@ class TLKEntry:
     voiceover: ResRef      # Sound file ResRef (max 16 characters)
     sound_length: float    # Unused by KotOR (present in format but ignored)
 ```
+
+**String Length Limitations**:
+
+- **TSLPatcher v1.2.8b6 and later**: Can handle TLK entries with strings of **any size** (no practical limit)
+- **Earlier versions**: Had a bug that prevented proper handling of strings longer than 4096 characters
+- If you encounter issues with long strings, ensure you're using TSLPatcher v1.2.8b6 or later. HoloPatcher does **NOT** have this bug.
 
 ### KotOR TLK Files
 
@@ -455,31 +502,14 @@ Add new string entries from `append.tlk` to `dialog.tlk`:
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
-
-; Key: StrRef0, Value: 0
-; Reads entry 0 from append.tlk, appends to dialog.tlk, creates token StrRef0
 StrRef0=0
-
-; Key: StrRef1, Value: 1
-; Reads entry 1 from append.tlk, appends to dialog.tlk, creates token StrRef1
 StrRef1=1
-
-; Key: StrRef2, Value: 2
-; Reads entry 2 from append.tlk, appends to dialog.tlk, creates token StrRef2
 StrRef2=2
 ```
 
-**Files**:
+**Files**: `tslpatchdata/append.tlk` contains entries 0, 1, 2 with your custom text
 
-- `tslpatchdata/append.tlk` contains entries 0, 1, 2 with your custom text
-
-**Result**:
-
-- Entry 0 from `append.tlk` → New entry appended to `dialog.tlk` (assigned next available stringref, e.g., 123456)
-- Entry 1 from `append.tlk` → New entry appended to `dialog.tlk` (assigned next available stringref, e.g., 123457)
-- Entry 2 from `append.tlk` → New entry appended to `dialog.tlk` (assigned next available stringref, e.g., 123458)
-- These new stringrefs are stored in memory as tokens `StrRef0`, `StrRef1`, `StrRef2` for use in other sections
+**Result**: Each entry from `append.tlk` is appended to `dialog.tlk` and assigned the next available stringref (e.g., 123456, 123457, 123458). These new stringrefs are stored in memory as tokens `StrRef0`, `StrRef1`, `StrRef2` for use in other sections.
 
 ### Example 2: Append with Custom File
 
@@ -487,132 +517,62 @@ Add entries from a custom TLK file using index mappings:
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
-
-; Key: AppendFile0, Value: planets.tlk
-; Creates subsection [planets.tlk] for entry mappings
 AppendFile0=planets.tlk
 
 [planets.tlk]
-; Key: 0, Value: 10
-; Reads entry 10 from planets.tlk, appends to dialog.tlk, creates token StrRef10
-0=10
-
-; Key: 1, Value: 11
-; Reads entry 11 from planets.tlk, appends to dialog.tlk, creates token StrRef11
-1=11
-
-; Key: 2, Value: 12
-; Reads entry 12 from planets.tlk, appends to dialog.tlk, creates token StrRef12
-2=12
+0=10   ; Reads index 10, creates token StrRef10
+1=11   ; Reads index 11, creates token StrRef11
+2=12   ; Reads index 12, creates token StrRef12
 ```
 
-**Files**:
+**Files**: `tslpatchdata/planets.tlk` contains entries at indices 10, 11, 12, etc.
 
-- `tslpatchdata/planets.tlk` contains entries with indices 0, 1, 2, ..., 10, 11, 12, ...
+**Result**: Each entry from `planets.tlk` is appended to `dialog.tlk` and tokens `StrRef10`, `StrRef11`, `StrRef12` are created (from the values, not the keys).
 
-**Mapping Explanation**:
-
-- The **keys** (0, 1, 2) in the subsection are arbitrary identifiers
-- The **values** (10, 11, 12) specify which entries to read from `planets.tlk`
-- Tokens `StrRef10`, `StrRef11`, `StrRef12` are created from the **values**
-- Entries are appended to `dialog.tlk` in the order processed
-
-**Result**:
-
-- Entry 10 from `planets.tlk` → New entry appended to `dialog.tlk`, token `StrRef10` created
-- Entry 11 from `planets.tlk` → New entry appended to `dialog.tlk`, token `StrRef11` created
-- Entry 12 from `planets.tlk` → New entry appended to `dialog.tlk`, token `StrRef12` created
-
-### Example 3: Demonstrating Key Arbitrariness
-
-Illustrate that keys are arbitrary and tokens come from values:
-
-```ini
-[TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
-
-; Key: StrRef0, Value: 0 → Creates token StrRef0
-StrRef0=0
-
-; Key: StrRef42004, Value: 0 → Still creates token StrRef0 (from value 0)
-StrRef42004=0
-
-; Key: StrRef1, Value: 5 → Creates token StrRef5 (from value 5, not key 1)
-StrRef1=5
-```
-
-**Result**:
-
-- `StrRef0=0` and `StrRef42004=0` both create the same token `StrRef0` (both read entry 0 from `append.tlk`)
-- `StrRef1=5` creates token `StrRef5` (reads entry 5, token comes from value 5)
-- This demonstrates that keys are arbitrary and tokens are created from values
-
-### Example 4: Combined Append Operations
+### Example 3: Combined Append Operations
 
 Use multiple append methods together:
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 !SourceFile=append.tlk
-
-; Key: StrRef0, Value: 0
-; Append from default file, creates token StrRef0
 StrRef0=0
-
-; Key: StrRef1, Value: 1
-; Append from default file, creates token StrRef1
 StrRef1=1
-
-; Key: AppendFile0, Value: items.tlk
-; Append from custom file
 AppendFile0=items.tlk
 
 [items.tlk]
-; Key: 0, Value: 100
-; Reads entry 100 from items.tlk, creates token StrRef100
-0=100
-
-; Key: 1, Value: 101
-; Reads entry 101 from items.tlk, creates token StrRef101
-1=101
+0=100   ; Creates token StrRef100
+1=101   ; Creates token StrRef101
 ```
 
-**Files**:
+**Files**: `tslpatchdata/append.tlk` (entries 0, 1), `tslpatchdata/items.tlk` (entries 100, 101)
 
-- `tslpatchdata/append.tlk` - Standard append file with entries 0, 1
-- `tslpatchdata/items.tlk` - Custom TLK with item descriptions at entries 100, 101
+**Processing Order**: Entries are processed sequentially, creating tokens `StrRef0`, `StrRef1`, `StrRef100`, `StrRef101`.
 
-**Processing Order** (per mod execution):
-
-1. Append entries 0, 1 from `append.tlk` → Creates tokens `StrRef0`, `StrRef1`
-2. Append entries 100, 101 from `items.tlk` → Creates tokens `StrRef100`, `StrRef101`
-
-### Example 5: Localized Version (Polish KotOR1)
+### Example 4: Localized Version (Polish KotOR1)
 
 Support for feminine/localized versions:
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 !SourceFile=append.tlk
 !SourceFileF=appendf.tlk
-
-; Key: StrRef0, Value: 0
-; Appends from append.tlk (masculine/English) or appendf.tlk (feminine/Polish)
 StrRef0=0
-
-; Key: StrRef1, Value: 1
 StrRef1=1
+StrRef2=2
 ```
 
 **Files**:
 
-- `tslpatchdata/append.tlk` - Masculine/English strings
-- `tslpatchdata/appendf.tlk` - Feminine/Polish strings (must have exactly same number of entries, text/sound at each index maps directly.)
+- `append.tlk` (masculine/English) - Contains 3 entries (indices 0, 1, 2)
+- `appendf.tlk` (feminine/Polish) - Must have exactly 3 entries (indices 0, 1, 2)
 
-**Note**: Both files must have exactly the same number of entries, text/sound at each index maps directly. TSLPatcher will use `appendf.tlk` when processing the feminine/localized version.
+**Requirements**:
+
+- Both files must have **exactly the same number of entries**
+- Entry at index 0 in `append.tlk` maps to index 0 in `appendf.tlk`
+- If a string has no feminine form, use the same text in both files
+- TSLPatcher automatically uses `appendf.tlk` when the target game has `dialogf.tlk` present
 
 ## Common Use Cases
 
@@ -624,31 +584,15 @@ StrRef1=1
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
+StrRef0=0  ; Greeting line
+StrRef1=1  ; Quest offer
+StrRef2=2  ; Refusal response
 
-; Key: StrRef200, Value: 0
-; Append greeting line, creates token StrRef0
-StrRef200=0
-
-; Key: StrRef201, Value: 1
-; Append quest offer, creates token StrRef1
-StrRef201=1
-
-; Key: StrRef202, Value: 2
-; Append refusal response, creates token StrRef2
-StrRef202=2
-```
-
-Then reference these tokens in your DLG file:
-
-```ini
 [GFFList]
 File0=my_npc.dlg
 
 [my_npc.dlg]
-; Entry 0 uses StrRef0 (token created from value 0 above)
-; Entry 1 uses StrRef1 (token created from value 1 above)
-; Entry 2 uses StrRef2 (token created from value 2 above)
+; Reference tokens StrRef0, StrRef1, StrRef2 in dialog entries
 ```
 
 ### Adding Item Descriptions
@@ -659,36 +603,19 @@ File0=my_npc.dlg
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
-
-; Key: AppendFile0, Value: items.tlk
 AppendFile0=items.tlk
 
 [items.tlk]
-; Key: 0, Value: 10 → Creates token StrRef10
-0=10  ; Item name
+0=10  ; Item name → token StrRef10
+1=11  ; Item description → token StrRef11
+2=12  ; Another item name → token StrRef12
+3=13  ; Another item description → token StrRef13
 
-; Key: 1, Value: 11 → Creates token StrRef11
-1=11  ; Item description
-
-; Key: 2, Value: 12 → Creates token StrRef12
-2=12  ; Another item name
-
-; Key: 3, Value: 13 → Creates token StrRef13
-3=13  ; Another item description
-```
-
-Reference tokens in UTI files:
-
-```ini
 [GFFList]
 File0=new_item.uti
 
 [new_item.uti]
-; Key: LocalizedName, Value: StrRef10 (token from items.tlk mapping value 10)
 LocalizedName=StrRef10
-
-; Key: DescIdentified, Value: StrRef11 (token from items.tlk mapping value 11)
 DescIdentified=StrRef11
 ```
 
@@ -700,26 +627,14 @@ DescIdentified=StrRef11
 
 ```ini
 [TLKList]
-!DefaultSourceFolder=.  ; Note: `.` refers to the tslpatchdata folder (where changes.ini or namespaces.ini is located)
 !SourceFile=append_en.tlk
 !SourceFileF=append_de.tlk
-
-; Key: StrRef0, Value: 0
 StrRef0=0
-
-; Key: StrRef1, Value: 1
 StrRef1=1
-
-; Key: StrRef2, Value: 2
 StrRef2=2
 ```
 
-**Files**:
-
-- `append_en.tlk` - English strings
-- `append_de.tlk` - German strings (must match entry count exactly)
-
-TSLPatcher will use the appropriate file based on game localization.
+**Files**: Both `append_en.tlk` (English) and `append_de.tlk` (German) must match entry count exactly. TSLPatcher uses the appropriate file based on game localization.
 
 ## Troubleshooting
 
@@ -737,8 +652,8 @@ TSLPatcher will use the appropriate file based on game localization.
 
 ```ini
 ; StrRef syntax: Key can be anything, value must be numeric
-StrRef624=0
-StrRef0=5
+StrRef0=0
+StrRef1=1
 
 ; AppendFile syntax: Key starts with "AppendFile", value is filename
 AppendFile0=file.tlk
@@ -751,15 +666,15 @@ AppendFile1=another.tlk
 
 **Solutions**:
 
-- Ensure values (right side) are valid integers for StrRef/AppendFile mappings
+- Ensure values are valid integers for StrRef/AppendFile mappings
 - Check that numeric keys can be parsed as integers if using numeric format
 - Verify no extra spaces or invalid characters
 
 **Correct**:
 
 ```ini
-StrRef0=0  ; Key: StrRef0, Value: 0
-StrRef1=123  ; Key: StrRef1, Value: 123
+StrRef0=0
+StrRef123=123
 ```
 
 **Incorrect**:
@@ -778,12 +693,8 @@ StrRef=0  ; Missing numeric part in key
 - Create the subsection in the INI if using internal mappings:
 
   ```ini
-  ; Key: AppendFile0, Value: myfile.tlk
   AppendFile0=myfile.tlk
-
-  ; Must create this subsection
-  [myfile.tlk]
-  ; Key: 0, Value: 1
+  [myfile.tlk]  ; Must create this subsection
   0=1
   ```
 
@@ -803,9 +714,7 @@ StrRef=0  ; Missing numeric part in key
 **Adding New** (use this):
 
 ```ini
-; Key: StrRef0, Value: 0
-; Appends new entry, creates token StrRef0
-StrRef0=0
+StrRef0=0  ; Appends new entry, creates token StrRef0
 ```
 
 ### Issue: Entries Not Appearing
@@ -827,19 +736,9 @@ StrRef0=0
 
 **Solutions**:
 
-- **Remember**: Tokens are created from **values** (right side), not keys (left side)
-- `StrRef0=5` creates token `StrRef5` (from value 5)
-- `StrRef42004=0` creates token `StrRef0` (from value 0, key ignored)
-
-**Correct Understanding**:
-
-```ini
-; Key: StrRef0, Value: 5 → Token: StrRef5 (from value)
-StrRef0=5
-
-; Key: StrRef999, Value: 5 → Token: StrRef5 (from value, key doesn't matter)
-StrRef999=5
-```
+- See [How Token Creation Works](#how-token-creation-works) - tokens are created from the **value** (matching number)
+- `StrRef0=0` creates token `StrRef0`
+- `StrRef5=5` creates token `StrRef5`
 
 ### Issue: Memory Tokens Not Working
 
@@ -848,7 +747,7 @@ StrRef999=5
 **Solutions**:
 
 - Verify the stringref was actually added (check logs)
-- Ensure you're using the correct token name (created from **value**, not key)
+- Ensure you're using the correct token name (created from matching number)
 - Check memory is being used in the correct execution order
 - Tokens are only created for **append** operations, not replace operations
 
@@ -856,48 +755,59 @@ StrRef999=5
 
 ```ini
 [TLKList]
-; Key: StrRef0, Value: 0 → Creates token StrRef0
-StrRef0=0
+StrRef0=0  ; Creates token StrRef0
 
 [2DAList]
 Table0=spells.2da
 
 [spells.2da]
-; Key: name, Value: StrRef0 (use token from value, not key)
-name=StrRef0
+name=StrRef0  ; Use the token
 ```
 
 ### Issue: Files with Many Entries
 
-**Best Practice**: Use AppendFile with subsections for clarity
+**Best Practice**: Use AppendFile with subsections for clarity and organization
 
-**Good**:
+**Good** (Organized by content type):
 
 ```ini
 [TLKList]
-; Key: AppendFile0, Value: items.tlk
 AppendFile0=items.tlk
+AppendFile1=npcs.tlk
 
 [items.tlk]
-; Key: 0, Value: 100 → Token: StrRef100
-0=100
-; Key: 1, Value: 101 → Token: StrRef101
-1=101
+0=100   ; Token: StrRef100 - Item name
+1=101   ; Token: StrRef101 - Item description
+; ... many more entries
+
+[npcs.tlk]
+0=200   ; Token: StrRef200 - NPC greeting
+1=201   ; Token: StrRef201 - NPC dialogue
 ; ... many more entries
 ```
 
-**Less Ideal** (but still works):
+**Less Ideal** (but still works for small mods):
 
 ```ini
 [TLKList]
-; Key: StrRef0, Value: 0 → Token: StrRef0
 StrRef0=0
-; Key: StrRef1, Value: 1 → Token: StrRef1
 StrRef1=1
-; Key: StrRef2, Value: 2 → Token: StrRef2
 StrRef2=2
-; ... 200 more lines
+; ... 200 more lines becomes hard to manage
 ```
+
+### Issue: Write-Protected dialog.tlk
+
+**Cause**: Some systems have `dialog.tlk` set to read-only or write-protected
+
+**Solutions**:
+
+- Check file permissions on `dialog.tlk` in the game directory
+- Run TSLPatcher with administrator privileges if needed
+- Ensure the game is not running when installing mods
+- Check if antivirus software is blocking file modification
+
+**Note**: TSLPatcher v1.2.8b8 fixed a bug where installation would stop when `dialog.tlk` was write-protected. If using an older version, ensure the file is writable.
 
 ## Best Practices
 
@@ -910,13 +820,12 @@ StrRef2=2
 
 ### 2. Token Management
 
-- **Always remember**: Tokens come from **values** (right side), not keys (left side)
-- Use consistent value numbering to create predictable token names
-- Document token usage in comments:
+- See [How Token Creation Works](#how-token-creation-works) for token creation details
+- Use consistent numbering to create predictable token names
+- Document token usage in comments when helpful:
 
   ```ini
-  ; Key: StrRef0, Value: 0 → Creates token StrRef0 for NPC greeting
-  StrRef0=0
+  StrRef0=0  ; NPC greeting
   ```
 
 ### 3. Compatibility
@@ -924,7 +833,7 @@ StrRef2=2
 - **Always use append for new content** - this is TSLPatcher's design
 - Never use replace functionality except for fixing existing errors (see [Replace Functionality Warning](#replace-functionality-warning))
 - Document which stringrefs are custom vs modified
-- Use descriptive token names by choosing appropriate values
+- Use descriptive token names by choosing appropriate numbers
 
 ### 4. Testing
 
@@ -936,78 +845,71 @@ StrRef2=2
 
 ### 5. File Management
 
-- Keep source TLK files readable (use JSON export for debugging)
-- Maintain consistent naming: `append.tlk`, `appendf.tlk`
-- Version control your TLK files separately from other mod files
-- Ensure `append.tlk` and `appendf.tlk` have matching entry counts if using localized versions
+- **Create with TalkEd.exe**: Use TalkEd.exe to create and edit your source TLK files (see [Creating TLK Files](#creating-tlk-files))
+- **Keep source TLK files readable**: Use JSON export for debugging if your TLK editor supports it
+- **Maintain consistent naming**: Always use `append.tlk` and `appendf.tlk` (or set `!SourceFile`/`!SourceFileF` if using custom names)
+- **Version control**: Keep TLK files separately from other mod files for easier management
+- **Match entry counts**: If using localized versions, ensure `append.tlk` and `appendf.tlk` have **exactly the same number of entries**
+- **File size considerations**: The `dialog.tlk` file is ~10 MB, but you only need to distribute small `append.tlk` files with your mod
 
 ### 6. Localization
 
-- If supporting multiple languages, maintain parallel TLK files
-- Ensure entry counts match exactly between files
-- Use `!SourceFileF` for feminine/localized versions (exclusively KotOR1 Polish)
-- Document language support in mod documentation
+- **KotOR1 Polish only**: The dual-TLK system (`dialog.tlk` + `dialogf.tlk`) is exclusively for KotOR1 Polish localization
+- **Maintain parallel files**: If supporting Polish, maintain both `append.tlk` and `appendf.tlk`
+- **Exact entry matching**: Entry counts must match exactly between `append.tlk` and `appendf.tlk`
+- **Map indices**: Each index must correspond between the two files (index 0 → index 0, index 1 → index 1, etc.)
+- **Handle duplicates**: If a string has no feminine form, use the same text in both files
+- **Use configuration keys**: Set `!SourceFileF` to specify the feminine version filename
+- **Documentation**: Document language support in your mod's README
+- **KotOR2/TSL**: Does not use `dialogf.tlk` - only create `append.tlk` for KotOR2 mods
 
 ### 7. Key/Value Clarity
 
-- Always document in comments which is key vs value:
-
-  ```ini
-  ; Format: Key=Value
-  ; Key: StrRef0 (arbitrary), Value: 0 (functional - creates token StrRef0)
-  StrRef0=0
-  ```
-
-- Use consistent key naming for readability (even though keys are arbitrary)
-- Choose values that create meaningful token names
+- Keys appear on the left side of `=`, values on the right
+- For `StrRef<number>=<number>`, numbers must match for proper token creation
+- Use consistent numbering for readability
 
 ## Reference
 
 ### Supported Entry Patterns
 
-| Pattern | Syntax | Key (Left) | Value (Right) | Purpose | Replacement |
-|---------|--------|------------|---------------|---------|-------------|
-| StrRef | `StrRef<key>=<value>` | Arbitrary identifier | Source StrRef index | Append from default file | No |
-| AppendFile | `AppendFile<key>=<value>` | Arbitrary identifier | TLK filename | Append from custom file | No |
+| Pattern | Syntax | Purpose | Replacement |
+|---------|--------|---------|-------------|
+| StrRef | `StrRef<number>=<number>` | Append from default file | No |
+| AppendFile | `AppendFile<anything>=<filename>` | Append from custom file | No |
 
 ### Memory System Reference
 
 ```python
 # After StrRef append
-# Key: StrRef0, Value: 0 → Creates token StrRef0
+# StrRef0=0 → Creates token StrRef0
 # Memory: memory.memory_str[0] = new_stringref (from dialog.tlk append)
 
 # After AppendFile append
-# Subsection: Key: 0, Value: 10 → Creates token StrRef10
+# Subsection: 10=10 → Creates token StrRef10
 # Memory: memory.memory_str[10] = new_stringref (from dialog.tlk append)
 ```
 
-**Key Points**:
-
-- Token identifier comes from **value** (right side), not key (left side)
-- Memory stores the new stringref that was appended to `dialog.tlk`
-- Tokens are available for use in `[2DAList]`, `[GFFList]`, and `[CompileList]` sections
+**Key Points**: See [How Token Creation Works](#how-token-creation-works) and [Memory System](#memory-system) for details. Tokens are available for use in `[2DAList]`, `[GFFList]`, and `[CompileList]` sections.
 
 ### Processing Flow
 
-```
+```text
 1. Parse [TLKList] section
 2. Load source TLK files from !SourceFile/!SourceFileF
 3. For each StrRef entry:
-   - Parse: Key (ignored), Value (source index)
-   - Load entry from source file at Value index
+   - Parse key and value
+   - Load entry from source file at the index
    - Append to dialog.tlk (gets new stringref)
-   - Create token StrRef{value} from Value
-   - Store new stringref in memory_str[value]
+   - Create token (see [How Token Creation Works](#how-token-creation-works))
+   - Store new stringref in memory
 4. For each AppendFile entry:
-   - Parse: Key (ignored), Value (filename)
-   - Parse subsection [filename] mappings
+   - Parse filename and subsection mappings
    - For each mapping:
-     - Parse: Key (ignored), Value (source index)
-     - Load entry from referenced file at Value index
+     - Load entry from referenced file at the index
      - Append to dialog.tlk (gets new stringref)
-     - Create token StrRef{value} from Value
-     - Store new stringref in memory_str[value]
+     - Create token
+     - Store new stringref in memory
 5. Tokens are now available for substitution in:
    - [2DAList] sections (2DAMEMORY#=StrRef#)
    - [GFFList] sections (FieldName=StrRef#)
@@ -1016,33 +918,36 @@ StrRef2=2
 
 ### Token Substitution Examples
 
-**In 2DA files**:
+**In 2DA files**: `name=StrRef0` (token gets replaced with actual stringref)
 
-```ini
-; Key: name, Value: StrRef0
-; Token StrRef0 gets replaced with actual stringref during processing
-name=StrRef0
-```
+**In GFF files**: `LocalizedName=StrRef0` (token gets replaced with actual stringref)
 
-**In GFF files**:
+**In NSS scripts**: `SendMessageToPC(GetFirstPC(), #StrRef0#);` (token gets replaced during compilation)
 
-```ini
-; Key: LocalizedName, Value: StrRef0
-; Token StrRef0 gets replaced with actual stringref during processing
-LocalizedName=StrRef0
-```
+### Version History Notes
 
-**In NSS scripts**:
+**TSLPatcher v1.2.8b6 (2006-10-03)**:
 
-```nss
-// Token #StrRef0# gets replaced with actual stringref during compilation
-SendMessageToPC(GetFirstPC(), #StrRef0#);
-```
+- Added optional `!SourceFile` and `!SourceFileF` keys to the `[TLKList]` section
+- If present, these can be used to set an alternative name of the TLK file to use
+- If left out, default values are `append.tlk` and `appendf.tlk` as before
+- **Fixed bug**: Previously couldn't handle TLK entries with strings longer than 4096 characters - now supports strings of any size
+
+**TSLPatcher v1.2.8b0 (2006-08-06)**:
+
+- Changed processing order: TLK Appending now happens before Install List
+- This allows ERF/MOD/RIM files to be placed before GFF and script compilation sections run
+
+**TSLPatcher v1.2.8b8 (2006-12-02)**:
+
+- Fixed bug that caused TSLPatcher to stop installation into games where the `dialog.tlk` file was write-protected
 
 ## Related Documentation
 
-- [TSLPatcher's Official Readme](TSLPatcher's-Official-Readme.md) - General TSLPatcher information
-- [TSLPatcher 2DAList Syntax](TSLPatcher-2DAList-Syntax.md) - How to modify 2DA files
-- [TSLPatcher GFFList Syntax](TSLPatcher-GFFList-Syntax.md) - How to modify GFF files
+- [TSLPatcher's Official Readme](TSLPatcher's-Official-Readme.md) - General TSLPatcher information and ChangeEdit usage
+- [TSLPatcher 2DAList Syntax](TSLPatcher-2DAList-Syntax.md) - How to modify 2DA files (can use StrRef tokens)
+- [TSLPatcher GFFList Syntax](TSLPatcher-GFFList-Syntax.md) - How to modify GFF files (can use StrRef tokens)
+- [TSLPatcher SSFList Syntax](TSLPatcher-SSFList-Syntax.md) - How to modify soundset files (can use StrRef tokens)
+- [TSLPatcher CompileList Syntax](TSLPatcher-CompileList-Syntax.md) - How to compile scripts (can use #StrRef# tokens)
 - [Mod Creation Best Practices](Mod-Creation-Best-Practices.md) - Best practices for modding
 - [HoloPatcher Documentation](HoloPatcher.md) - PyKotor implementation details
