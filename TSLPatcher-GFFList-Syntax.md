@@ -2,10 +2,14 @@
 
 ## Overview
 
-The `[GFFList]` section in TSLPatcher's changes.ini file enables you to modify GFF (Generic File Format) files used throughout KotOR. GFF is a hierarchical binary format used for various game resources including creature templates (.UTC), item templates (.UTI), dialogue files (.DLG), placeables (.UTP), encounters (.UTE), triggers (.UTT), waypoints (.UTW), sounds (.UTS), modules (.MOD), areas (.ARE), journal entries (.JRL), paths (.PTH), module info (.IFO), and scripts (.GIT).
+The `[GFFList]` section in TSLPatcher's `changes.ini` lets you edit or add data inside GFF (Generic File Format) files used across KotOR. You will use this to change items (.UTI), creatures (.UTC), dialogs (.DLG), placeables (.UTP), triggers (.UTT), waypoints (.UTW), modules (.MOD), areas (.ARE), journal entries (.JRL), paths (.PTH), module info (.IFO), and scripts data (.GIT).
+
+If you can fill out a form, you can use `[GFFList]`.
 
 ## Table of Contents
 
+- [Quick Start](#quick-start)
+- [Cheatsheet](#cheatsheet)
 - [Basic Structure](#basic-structure)
 - [File-Level Configuration](#file-level-configuration)
 - [Modifying Existing Fields](#modifying-existing-fields)
@@ -14,7 +18,72 @@ The `[GFFList]` section in TSLPatcher's changes.ini file enables you to modify G
 - [Memory Token System](#memory-token-system)
 - [Nested Structures](#nested-structures)
 - [Special Features](#special-features)
+- [Common Pitfalls and Troubleshooting](#common-pitfalls-and-troubleshooting)
+- [Execution Order and Dependencies](#execution-order-and-dependencies)
 - [Complete Examples](#complete-examples)
+
+## Quick Start
+
+<!-- markdownlint-disable MD029 -->
+1. Add your file under `[GFFList]`
+
+```ini
+[GFFList]
+File0=my_item.uti
+```
+
+2. Create a section named exactly like that file and set where to save it:
+
+```ini
+[my_item.uti]
+!Destination=override
+```
+
+3. Change an existing field by writing its path on the left and the new value on the right:
+
+```ini
+BaseItem=28
+LocalizedName(strref)=12345
+Comment(lang0)=Hello there
+```
+
+4. Add a brand-new field using `AddField#` → create another section for its details:
+
+```ini
+AddField0=new_property
+
+[new_property]
+FieldType=Struct
+Path=PropertyList
+Label=
+TypeId=7
+```
+
+5. Use tokens when a value comes from earlier steps (TLK/2DA):
+
+```ini
+ModelVariation=2DAMEMORY5
+Description=StrRef10
+```
+<!-- markdownlint-enable MD029 -->
+
+That's it. The rest of this page explains the knobs and dials you'll use as your files get more complex.
+
+## Cheatsheet
+
+- Paths use backslashes: `Parent\Child\Field`
+- Lists use numbers: `RepliesList\0\Text`
+- Localized strings use parentheses on the field name:
+  - `(strref)` → set the dialog.tlk reference
+  - `(lang0)`..`(lang9)` → set per-language text
+- Vectors: `Position=1.5|2.0|3.0`, `Orientation=0.0|0.0|0.0|1.0`
+- Tokens as values:
+  - `StrRef#` → a TLK token you set elsewhere
+  - `2DAMEMORY#` → a 2DA token you set elsewhere
+- Tokens for dynamic field targets and list indices:
+  - In AddField: `2DAMEMORY#=ListIndex` saves where a struct was inserted
+  - `2DAMEMORY#=!FieldPath` saves the full path to a field you just added
+  - Later: use that `2DAMEMORY#` in place of a field path to modify it
 
 ## Basic Structure
 
@@ -58,7 +127,7 @@ The `[GFFList]` section declares GFF files to patch. Each entry references anoth
 | Key | Type | Default | Description |
 |-----|------|---------|-------------|
 | `!DefaultDestination` | string | `override` | Default destination for all GFF files in this section |
-| `!DefaultSourceFolder` | string | `.` | Default source folder for GFF files. This is a relative path from `mod_path`, which is typically the `tslpatchdata` folder (the parent directory of the `changes.ini` file). The default value `.` refers to the `tslpatchdata` folder itself. Path resolution: `mod_path / !DefaultSourceFolder / filename` |
+| `!DefaultSourceFolder` | string | `.` | Default source folder for GFF files. Relative path from `mod_path` (typically the `tslpatchdata` folder, which is the parent directory of `changes.ini` and `namespaces.ini`). When `.`, refers to the `tslpatchdata` folder itself. Path resolution: `mod_path / !DefaultSourceFolder / filename` |
 
 ### File Section Configuration
 
@@ -68,14 +137,25 @@ Each GFF file requires its own section (e.g., `[example.dlg]`).
 |-----|------|---------|-------------|
 | `!Destination` | string | Inherited from `!DefaultDestination` | Where to save the modified file (`override` or `path\to\file.mod`) |
 | `!SourceFolder` | string | Inherited from `!DefaultSourceFolder` | Source folder for the GFF file. Relative path from `mod_path` (typically the tslpatchdata folder). When `.`, refers to the tslpatchdata folder itself. |
-| `!SourceFile` | string | Same as section name | Alternative source filename |
-| `!ReplaceFile` | 0/1 | 0 | Overwrite existing file before modifications |
+| `!SourceFile` | string | Same as section name | Alternative source filename (useful for multiple setup options using different source files) |
+| `!ReplaceFile` | 0/1 | 0 | If `1`, overwrite existing file before applying modifications. If `0` (default), modify the existing file in place. |
+| `!SaveAs` | string | Same as section name | Alternative filename to save as (useful for renaming files during installation) |
+| `!OverrideType` | string | `ignore` | How to handle existing files in Override when destination is an ERF/RIM archive. Valid values: `ignore` (default), `warn` (log warning), `rename` (prefix with `old_`) |
 
 **Destination Values:**
 
 - `override` or empty: Save to the Override folder
-- `Modules\module.mod`: Insert into an ERF/MOD/RIM archive
-- Use backslashes for path separators
+- `Modules\module.mod`: Insert into an ERF/MOD/RIM archive (use backslashes for path separators)
+- Archive paths must be relative to the game folder root
+
+**Source File Resolution:**
+
+The patcher resolves source files in this order:
+
+1. If `!ReplaceFile=1` or file doesn't exist at destination: Load from `mod_path / !SourceFolder / !SourceFile` (or section name if `!SourceFile` not set)
+2. Otherwise: Load existing file from destination location (override or archive)
+3. Apply all modifications from the section
+4. Save to `!Destination` with name `!SaveAs` (or section name if `!SaveAs` not set)
 
 ## Modifying Existing Fields
 
@@ -135,19 +215,38 @@ Value=123
 | Key | Type | Required | Description |
 |-----|------|----------|-------------|
 | `FieldType` | string | Yes | One of: Byte, Char, Word, Short, DWORD, Int, Int64, Double, Float, ExoString, ResRef, ExoLocString, Binary, Struct, List, Orientation, Position |
-| `Label` | string | Yes* | Field name (max 16 alphanumeric chars, no spaces) |
-| `Path` | string | No | Field location (empty = root) |
-| `Value` | varies | Conditional | Field value (see Field Types below) |
-| `StrRef` | int/string | LocString only | TLK stringref or token |
-| `TypeId` | int/string | Struct only | Struct Type ID or `ListIndex` |
-| `lang#` | string | LocString only | Localized string entries |
-| `2DAMEMORY#` | string | No | Store field path or reference |
+| `Label` | string | Yes* | Field name (max 16 alphanumeric characters, no spaces). Must be unique within the same STRUCT parent. |
+| `Path` | string | No | Field location in GFF hierarchy. Empty string (`Path=`) means root level. For nested AddField sections, if `Path` is empty or not specified, it inherits the path from the parent AddField. Use backslashes to separate hierarchy levels. |
+| `Value` | varies | Conditional | Field value (see Field Types below). Not used for Struct, List, or ExoLocString types. |
+| `StrRef` | int/string | LocString only | TLK stringref value, `StrRef#` token, `2DAMEMORY#` token, or `-1` (no dialog.tlk reference) |
+| `TypeId` | int/string | Struct only | Struct Type ID (numeric), `ListIndex` (auto-set to list index), `StrRef#` token, or `2DAMEMORY#` token |
+| `lang#` | string | LocString only | Localized string entries where `#` is the language+gender ID (0-9). Use `<#LF#>` for linefeeds. |
+| `AddField#` | string | No | Reference to another section for nested field addition |
+| `2DAMEMORY#` | string | No | Store field path (`!FieldPath`), list index (`ListIndex`), or copy from another token (`2DAMEMORY#`) |
 
-*Label is optional (blank) for STRUCTs added to LIST fields.
+*Label is optional (blank) for STRUCTs added to LIST fields, as list elements don't have labels.
+
+**Path Inheritance:**
+
+When adding nested fields via `AddField#`, child sections inherit the parent's path if their `Path=` is empty. This allows you to build complex nested structures without repeating full paths:
+
+```ini
+[parent_struct]
+FieldType=Struct
+Path=PropertyList
+Label=NewProperty
+AddField0=child_field
+
+[child_field]
+FieldType=Byte
+Path=              ; Inherits "PropertyList\NewProperty" from parent
+Label=SubField
+Value=42
+```
 
 ### Nested AddField Modifiers
 
-Add nested structures via `AddFieldN` in an AddField section:
+Add nested structures via `AddFieldN` in an AddField section. Child sections automatically inherit the parent's path when `Path=` is empty:
 
 ```ini
 [example.uti]
@@ -161,18 +260,24 @@ AddField0=list_entry
 
 [list_entry]
 FieldType=Struct
-Path=
-Label=
+Path=              ; For LIST elements, Path is relative to the LIST parent
+Label=             ; Blank label required for LIST elements (STRUCTs in lists have no label)
 TypeId=7
 2DAMEMORY0=ListIndex
 AddField0=entry_field
 
 [entry_field]
 FieldType=Byte
-Path=
+Path=              ; Inherits path from parent: "NewList\{index}\"
 Label=EntryField
 Value=42
 ```
+
+**Important Notes on Nested Paths:**
+
+- When adding STRUCTs to LISTs, the path automatically includes `>>##INDEXINLIST##<<` as a sentinel (handled internally)
+- Child AddField sections with empty `Path=` inherit the full path from their parent, including the list index
+- You can override path inheritance by explicitly setting `Path=` in the child section
 
 ## Field Types and Value Syntax
 
@@ -283,13 +388,13 @@ Label=BinaryData
 Value=0xFF00FF00
 ```
 
-**Supported formats:**
+**Supported formats (auto-detected):**
 
-1. Binary string: `Value=10101010` (8-bit chunks)
-2. Hex string: `Value=0xFF00FF00` or `Value=FF00FF00` (even length)
-3. Base64: `Value=SGVsbG8gV29ybGQ=`
+1. **Binary string**: `Value=10101010` (sequence of 0s and 1s, processed in 8-bit chunks)
+2. **Hex string**: `Value=0xFF00FF00` or `Value=FF00FF00` (hexadecimal, even length required; `0x` prefix optional)
+3. **Base64**: `Value=SGVsbG8gV29ybGQ=` (standard Base64 encoding)
 
-The patcher auto-detects the format.
+**Note:** The Binary field type is a HoloPatcher extension and is not supported by classic TSLPatcher. Classic TSLPatcher does not support adding Binary fields via GFFList.
 
 ### Language/Gender IDs for LocString
 
@@ -386,34 +491,41 @@ Value=2DAMEMORY10
 
 ### Adding Fields to Existing Lists
 
+When adding STRUCTs to LIST fields, use blank `Label=` and set `Path=` to the LIST field name. Nested child fields automatically inherit the parent path:
+
 ```ini
 [example.dlg]
 AddField0=new_reply_entry
 
 [new_reply_entry]
 FieldType=Struct
-Path=RepliesList
-Label=
+Path=RepliesList            ; Target the RepliesList field
+Label=                       ; Blank label required for LIST elements
 TypeId=5
-2DAMEMORY0=ListIndex
+2DAMEMORY0=ListIndex        ; Store the index where this struct is added
 AddField0=reply_text
 AddField1=reply_sound
 
 [reply_text]
 FieldType=ExoLocString
-Path=
+Path=                       ; Inherits "RepliesList\{index}\" from parent
 Label=Text
 StrRef=-1
 lang0=New reply option
 
 [reply_sound]
 FieldType=ResRef
-Path=
+Path=                       ; Inherits "RepliesList\{index}\" from parent
 Label=Sound
 Value=
 ```
 
-Use blank `Path` and `Label` for LIST elements. For nested fields, `Path` inherits from the parent. If the parent has `Path=ParentList` and you don't specify `Path=` for a child, it inherits `ParentList`.
+**Path Resolution Rules:**
+
+1. **LIST elements**: `Path=` should point to the LIST field name (e.g., `Path=RepliesList`)
+2. **Nested fields**: If `Path=` is empty in a child AddField, it inherits the parent's path plus the list index
+3. **TypeId with ListIndex**: When `TypeId=ListIndex`, the Type ID is automatically set to the index where the STRUCT is inserted in the list
+4. **ListIndex token**: Use `2DAMEMORY#=ListIndex` to store the list index for later reference (e.g., for cross-referencing dialog entries)
 
 ### Nested STRUCT Fields
 
@@ -452,7 +564,9 @@ Value=123
 
 ### Dynamic Field Paths (2DAMEMORY with !FieldPath)
 
-Store and use field paths dynamically:
+Store and use field paths dynamically. This feature (added in TSLPatcher v1.2.7b9) allows you to add fields and then reference them later using memory tokens.
+
+**Storing a Field Path:**
 
 ```ini
 [example.dlg]
@@ -464,20 +578,40 @@ Path=RepliesList
 Label=
 TypeId=5
 AddField0=text_field
-2DAMEMORY0=!FieldPath
+2DAMEMORY0=!FieldPath        ; Store the full path to the "Text" field
 
 [text_field]
 FieldType=ExoLocString
-Path=
+Path=                         ; Inherits "RepliesList\{index}\"
 Label=Text
 StrRef=-1
 lang0=Dynamic reply text
-
-; Later, use that stored path to modify the field
-2DAMEMORY0(strref)=StrRef50
 ```
 
-Store the path in a 2DAMEMORY token (`!FieldPath`), then use that token as the path.
+**Using a Stored Field Path:**
+
+After storing a path with `2DAMEMORY#=!FieldPath`, you can use that token as a field path to modify the field:
+
+```ini
+; Modify the field using the stored path
+2DAMEMORY0(strref)=StrRef50   ; Sets the StrRef of the field stored in 2DAMEMORY0
+2DAMEMORY0(lang0)=Updated text ; Sets the lang0 substring of that field
+```
+
+**Copying Field Paths Between Tokens:**
+
+```ini
+; Copy a field path from one token to another
+2DAMEMORY1=2DAMEMORY0         ; Copy the path stored in 2DAMEMORY0 to 2DAMEMORY1
+```
+
+**Use Cases:**
+
+- **Dynamic Dialog Branches**: Add new dialog entries/replies and cross-reference them using stored paths
+- **Self-Referencing Structures**: Create fields that need to reference other dynamically-added fields
+- **Conditional Field Updates**: Store multiple field paths and update them based on runtime conditions
+
+**Important:** When using `2DAMEMORY#=!FieldPath` in an AddField section, the stored path includes the field's label. For nested fields, the path is the full absolute path from the GFF root.
 
 ### ListIndex Type ID
 
@@ -510,6 +644,87 @@ When adding <code>STRUCT</code> fields programmatically, the field path automati
 ### ExclusiveColumn (in Nested 2DA Integration)
 
 GFFList does not support 2DA-style ExclusiveColumn.
+
+## Common Pitfalls and Troubleshooting
+
+### Field and Path Issues
+
+- **Case sensitivity**: Field names are case-sensitive. `Comments` ≠ `comments`. Use a GFF viewer to copy labels exactly.
+- **List indices**: Lists start at 0. The first element is `\0\`, second is `\1\`, etc.
+- **Blank labels**: `Label=` blank is only valid when `FieldType=Struct` and adding that struct to a LIST. All other field types require a label.
+- **Container fields**: Don't assign `Value=` to `Struct` or `List` fields—they are containers. Set values in their child fields instead.
+
+### Localized String Syntax
+
+- **StrRef vs lang#**: Use `FieldName(strref)=...` for the StrRef value, and `FieldName(lang#)=...` for text substrings. Don't mix them on the same key.
+- **Multiple substrings**: You can set multiple `lang#` entries for the same field (e.g., `lang0=English`, `lang2=French`).
+- **Line breaks**: Use `<#LF#>` for linefeeds in `lang#` values, not literal newlines.
+
+### Memory Tokens
+
+- **Token initialization**: Tokens must be set before use. Using `2DAMEMORY5` before assignment results in an error.
+- **Execution order**: Within GFFList, AddField sections run before field modifications. Store `!FieldPath` when creating fields, then use the token to modify them.
+- **Token scope**: `StrRef#` tokens are created in TLKList and available to GFFList. `2DAMEMORY#` tokens are file-scoped unless explicitly copied.
+
+### Path and Source Configuration
+
+- **Source folder resolution**: `.` refers to the `tslpatchdata` folder (where `changes.ini` is located). Don't explicitly specify `tslpatchdata` in the path.
+- **Path separators**: Use backslashes (`\`) in field paths: `Parent\Child\Field`. Forward slashes may not work consistently.
+- **Empty paths**: For root-level fields, use `Path=` (empty) or omit it entirely. Don't use `Path=\` or `Path=.`.
+
+### Field Type Issues
+
+- **Type compatibility**: Ensure values match field types. Don't assign strings to integer fields or vice versa.
+- **Missing fields**: Attempting to modify a non-existent field will log an error. Use AddField to create new fields first.
+- **Binary type**: The `Binary` field type is HoloPatcher-only and not supported by classic TSLPatcher.
+
+### Common Error Messages
+
+- **"Cannot parse 'key=value'"**: Invalid syntax for memory token assignment or field path
+- **"Field did not exist at path"**: Tried to modify a field that doesn't exist (use AddField instead)
+- **"2DAMEMORY# was not defined before use"**: Token was referenced before being set
+- **"Label must be set for FieldType"**: Non-Struct field requires a label, or Struct in LIST requires blank label
+
+### Debugging Tips
+
+- Enable verbose logging (`LogLevel=4`) to see detailed path resolution and token assignments
+- Verify field paths using a GFF editor before writing patches
+- Test AddField sections before adding modifications that depend on them
+- Check token assignments match between 2DAList/TLKList and GFFList sections
+
+## Execution Order and Dependencies
+
+Understanding execution order is crucial when your edits depend on earlier tokens or dynamically created fields.
+
+**Standard Execution Order:**
+
+1. **TLKList**: Appends entries to dialog.tlk, creates `StrRef#` tokens
+2. **InstallList**: Copies files to destination (ERF/RIM archives may be created here)
+3. **2DAList**: Modifies 2DA files, creates `2DAMEMORY#` tokens
+4. **GFFList**: Modifies GFF files (can use `StrRef#` and `2DAMEMORY#` tokens)
+5. **CompileList**: Preprocesses NSS scripts (replaces `#StrRef#` and `#2DAMEMORY#` tokens), then compiles
+6. **HACKList**: Applies binary patches to NCS files
+7. **SSFList**: Modifies soundset files
+
+**Within GFFList Section:**
+
+Modifications within a single GFF file are processed in order:
+
+1. **AddField sections** are processed first (fields are created)
+2. **Memory assignments** (`2DAMEMORY#=!FieldPath`, `2DAMEMORY#=ListIndex`) are evaluated as fields are added
+3. **Field modifications** are processed last (can reference stored paths via `2DAMEMORY#` tokens)
+
+**Best Practices:**
+
+- **Add before modify**: Use AddField to create structures, store their paths with `2DAMEMORY#=!FieldPath`, then modify them using those tokens
+- **Token dependencies**: Ensure tokens are set before use. `2DAMEMORY#` tokens from 2DAList are available to GFFList
+- **Archive handling**: If patching files into ERF/RIM archives, the archive must exist (created by InstallList) or be built automatically by the patcher
+
+**Important Notes:**
+
+- Script token preprocessing (in CompileList) runs **before** GFFList to avoid interfering with `!FieldPath` assignments
+- If multiple GFF files reference the same tokens, they can share `StrRef#` and `2DAMEMORY#` values across files
+- The `!OverrideType` setting controls behavior when a file exists in Override but you're patching into an archive
 
 ## Complete Examples
 
@@ -884,21 +1099,58 @@ Field type compatibility:
 
 ## Additional Resources
 
-- [TSLPatcher Official Readme](TSLPatcher's-Official-Readme.md)
-- [GFF Data Structures](pykotor/resource/formats/gff/gff_data.py)
-- [TSLPatcher Reader](pykotor/tslpatcher/reader.py)
-- [GFF Modifications](pykotor/tslpatcher/mods/gff.py)
+### Documentation
+
+- [TSLPatcher Official Readme](TSLPatcher's-Official-Readme.md) - Original TSLPatcher documentation
+- [HoloPatcher Documentation](HoloPatcher.md) - HoloPatcher-specific features and improvements
+
+### Source Code References
+
+- `pykotor/resource/formats/gff/gff_data.py` - GFF data structure definitions
+- `pykotor/resource/formats/gff/io_gff.py` - GFF file I/O implementation
+- `pykotor/tslpatcher/reader.py` - INI configuration parsing (see `load_gff_list`, `add_field_gff`, `modify_field_gff`)
+- `pykotor/tslpatcher/mods/gff.py` - GFF modification logic (see `ModificationsGFF`, `AddFieldGFF`, `ModifyFieldGFF`)
+- `pykotor/tslpatcher/patcher.py` - Main patcher execution flow
+
+### GFF File Types
+
+Common GFF-based file types you can modify:
+
+- **.ARE** - Area files
+- **.DLG** - Dialogs
+- **.GIT** - Module instance files
+- **.IFO** - Module info
+- **.JRL** - Journal entries
+- **.PTH** - AI Pathing files
+- **.UTC** - Creature templates  
+- **.UTD** - Doors
+- **.UTE** - Encounters
+- **.UTI** - Item templates
+- **.UTM** - Merchants
+- **.UTP** - Placeable templates
+- **.UTS** - Sounds
+- **.UTT** - Trigger templates
+- **.UTW** - Waypoint templates
 
 ## Version History
 
-- 1.2.10b: Initial release
-- 1.2.9b: Field modification when adding duplicate fields
-- 1.2.8b10: Bug fixes
-- 1.2.7b9: Dynamic field paths (`!FieldPath`)
-- 1.2.7b4: Multiple setups support
-- 1.2.6b3: SSF support added
-- 1.2a: AddField support
+### TSLPatcher Versions
+
+- **[1.2.10b](TSLPatcher's-Official-Readme.md#change-log-for-version-1210b1-rel)** (2007-09-19): Fixed ExoLocString substring linefeed handling (use `<#LF#>` for newlines)
+- **[1.2.9b](TSLPatcher's-Official-Readme.md#change-log-for-version-129b-rel)** (2007-08-13): Changed behavior when adding duplicate fields—now modifies existing field instead of skipping
+- **[1.2.8b10](TSLPatcher's-Official-Readme.md#change-log-for-version-128b10-rel)** (2006-12-10): Bug fixes for required file checks
+- **[1.2.8b6](TSLPatcher's-Official-Readme.md#change-log-for-version-128b6-rel)** (2006-10-03): Added `!OverrideType` support for ERF/RIM destinations
+- **[1.2.7b9](TSLPatcher's-Official-Readme.md#change-log-for-version-127b9-rel)** (2006-07-23): **Dynamic field paths** - Added `!FieldPath` support for storing and using field paths via `2DAMEMORY#` tokens
+- **[1.2.7b4](TSLPatcher's-Official-Readme.md#change-log-for-version-127b4-rel)** (2006-05-11): Multiple setups support improvements
+- **[1.2.6b3](TSLPatcher's-Official-Readme.md#change-log-for-version-126b3-rel)** (2006-03-09): SSF soundset file modification support added
+- **[1.2a](TSLPatcher's-Official-Readme.md#change-log-for-version-12a-rel)** (2006-01-10): **AddField support** - Initial support for adding new fields to GFF files
+
+### HoloPatcher Extensions
+
+- **Binary field type**: Support for adding/modifying Binary fields (not in classic TSLPatcher)
 
 ---
 
 **For issues or questions**, check PyKotor’s GitHub Issues or the KotOR modding forums.
+
+

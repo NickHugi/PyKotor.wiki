@@ -894,27 +894,25 @@ StrRef2=2
 
 ### Processing Flow
 
-```text
 1. Parse [TLKList] section
-2. Load source TLK files from !SourceFile/!SourceFileF
+2. Load source TLK files from `!SourceFile`/`!SourceFileF` e.g. `!SourceFile=append.tlk`
 3. For each StrRef entry:
-   - Parse key and value
-   - Load entry from source file at the index
+   - Parse: *Key* (ignored), *Value* (source index)
+   - Load entry from source file at *Value* index
    - Append to dialog.tlk (gets new stringref)
-   - Create token (see [How Token Creation Works](#how-token-creation-works))
-   - Store new stringref in memory
+   - Create token StrRef{value} from *Value* to store the new stringref
 4. For each AppendFile entry:
-   - Parse filename and subsection mappings
+   - Parse: Key (part after the word 'append' is ignored), *Value* (filename) e.g. `AppendFile0=some_append_contents.tlk`
+   - Parse subsection [filename] mappings
    - For each mapping:
-     - Load entry from referenced file at the index
+     - Parse: *Key* (ignored), *Value* (source index)
+     - Load entry from referenced file at *Value* index
      - Append to dialog.tlk (gets new stringref)
-     - Create token
-     - Store new stringref in memory
+     - Create token StrRef{value} from *Value* to store the new stringref
 5. Tokens are now available for substitution in:
    - [2DAList] sections (2DAMEMORY#=StrRef#)
    - [GFFList] sections (FieldName=StrRef#)
    - [CompileList] scripts (#StrRef# tokens)
-```
 
 ### Token Substitution Examples
 
