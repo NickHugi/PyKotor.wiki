@@ -83,7 +83,7 @@ Each modification requires specifying an offset and a value. Values can include 
 
 ### Syntax
 
-```
+```ini
 offset=value
 offset=type:value
 ```
@@ -180,7 +180,7 @@ Determining the correct byte offset is the most critical aspect of HACKList usag
 
 ### NCS File Structure
 
-```
+```ncs
 Byte Offset  Description
 -----------  --------------------------------------------
 0x00-0x03    File signature: "NCS " (ASCII)
@@ -207,7 +207,7 @@ The header is 13 bytes (0x0D), so the first instruction byte is at offset 0x0D.
 
 #### Example Disassembly
 
-```
+```ncs
 Offset  Inst                Args
 ------  ----                ----
 0x0D    NOP
@@ -369,7 +369,7 @@ DeNCS provides comprehensive NCS disassembly capabilities for locating exact byt
 
 ### Reading DeNCS Output
 
-```
+```ncs
 Offset  Instruction    Args
 ------  -------------  ----
 0x0D    NOP
@@ -395,7 +395,7 @@ Many scripts follow predictable patterns you can target:
 
 **Setting a constant value:**
 
-```
+```ncs
 CONSTI <value>
 CPDOWNSP -4
 ```
@@ -404,7 +404,7 @@ This pushes a 4-byte integer onto the stack. The value is at offset +1.
 
 **Calling a function:**
 
-```
+```ncs
 ACTION <function_pointer>
 ```
 
@@ -412,7 +412,7 @@ The function pointer is a 4-byte address at offset +1.
 
 **Conditional jumps:**
 
-```
+```ncs
 JZ <offset>
 ```
 
@@ -602,6 +602,8 @@ ReplaceFile=1
 
 `ReplaceFile=0` means "skip if file exists", while `ReplaceFile=1` means "overwrite existing file".
 
+I have no idea why this is the exclusive instance of Stoffe's variables that doesn't use exclamation-point syntax but whatever.
+
 ### Compatibility Notes
 
 - PyKotor's HACKList implementation is compatible with TSLPatcher v1.2.10b+
@@ -648,7 +650,7 @@ LogLevel=4
 
 This will show detailed output like:
 
-```
+```ncs
 Loading [HACKList] patches from ini...
 HACKList myscript.ncs: seeking to offset 0x20
 HACKList myscript.ncs: writing unsigned WORD (16-bit) 12345 at offset 0x20
