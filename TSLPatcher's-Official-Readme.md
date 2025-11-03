@@ -6,7 +6,7 @@
 
   Last changed 2007-09-19
 
-<https://lucasforumsarchive.com/thread/149285-tslpatcher-v1210b1-mod-installer>
+<https://lucasforumsarchive.com/thread/149285-tslpatcher-v1210b1-mod-installer> <mirror>[TSLPatcher Thread Complete Archive](TSLPatcher_Thread_Complete)</mirror>
 
 ## [Table of Contents](#table-of-contents)
 
