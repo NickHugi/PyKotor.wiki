@@ -224,11 +224,46 @@ Value=123
 | `AddField#` | string | No | Reference to another section for nested field addition |
 | `2DAMEMORY#` | string | No | Store field path (`!FieldPath`), list index (`ListIndex`), or copy from another token (`2DAMEMORY#`) |
 
-*Label is optional (blank) for STRUCTs added to LIST fields, as list elements don't have labels.
+*Label is optional (blank) **only** when adding a STRUCT to a LIST field. All other field types require a label, including fields added inside structs.
 
-**Path Inheritance:**
+### Understanding Struct vs Field Addition
 
-When adding nested fields via `AddField#`, child sections inherit the parent's path if their `Path=` is empty. This allows you to build complex nested structures without repeating full paths:
+There are two distinct scenarios when using AddField:
+
+1. **Adding a STRUCT to a LIST**: When you want to add a new element to an existing LIST field
+   - `FieldType=Struct` is required
+   - `Label=` must be **blank** (LIST elements don't have labels)
+   - `Path=` must point to the LIST field name (e.g., `Path=RepliesList`)
+   - The struct will be appended to the end of the list
+
+2. **Adding a field to a STRUCT**: When you want to add any field type (including structs) inside an existing or newly-created STRUCT
+   - Any `FieldType` is allowed
+   - `Label=` is **required** (except when the struct itself is being added to a list)
+   - `Path=` can be empty to inherit from parent, or explicit to target a specific location
+
+**Critical Distinction:**
+
+```ini
+; Scenario 1: Adding a STRUCT to a LIST (note blank Label)
+[new_list_entry]
+FieldType=Struct
+Path=MyList              ; Points to the LIST field
+Label=                   ; MUST be blank - list elements have no labels
+TypeId=5
+
+; Scenario 2: Adding a field INSIDE a struct (note Label is required)
+[new_struct_field]
+FieldType=Byte
+Path=                    ; Can be empty (inherits) or explicit path
+Label=MyField            ; MUST have a label - fields have names
+Value=42
+```
+
+### Path Inheritance for Nested Fields
+
+When adding nested fields via `AddField#`, child sections automatically inherit the parent's resolved path if their `Path=` is empty. This allows you to build complex nested structures without repeating full paths.
+
+**Basic Path Inheritance (Struct within Struct):**
 
 ```ini
 [parent_struct]
@@ -244,40 +279,183 @@ Label=SubField
 Value=42
 ```
 
-### Nested AddField Modifiers
+**Path Inheritance with Lists (Special Case):**
 
-Add nested structures via `AddFieldN` in an AddField section. Child sections automatically inherit the parent's path when `Path=` is empty:
+When adding a STRUCT to a LIST, the patcher automatically resolves the list index at runtime. Child fields added inside that struct inherit a path that includes the resolved index:
+
+```ini
+[example.dlg]
+AddField0=new_reply
+
+[new_reply]
+FieldType=Struct
+Path=RepliesList         ; Target the RepliesList field
+Label=                   ; Blank - adding struct TO list
+TypeId=5
+AddField0=reply_text     ; Add a field INSIDE the newly-added struct
+AddField1=reply_sound
+
+[reply_text]
+FieldType=ExoLocString
+Path=                    ; Empty path inherits from parent
+                        ; Parent resolves to "RepliesList\{index}" where {index} is the position
+                        ; where the struct was added (e.g., "RepliesList\3")
+Label=Text               ; Required - adding field INSIDE struct
+StrRef=-1
+lang0=New reply option
+
+[reply_sound]
+FieldType=ResRef
+Path=                    ; Also inherits "RepliesList\{index}"
+Label=Sound               ; Required - adding field INSIDE struct
+Value=
+```
+
+**How Path Resolution Works:**
+
+1. When you add a STRUCT to a LIST with `Path=MyList`, the patcher:
+   - Finds the LIST field named "MyList"
+   - Appends the new struct to the end of that list
+   - The struct's position becomes its index (0-based: first element is 0, second is 1, etc.)
+
+2. When child AddField sections have `Path=` empty:
+   - They inherit the parent's resolved path
+   - For structs in lists, this includes the dynamically-resolved index
+   - Example: If the struct was added as the 5th element (index 4), child fields inherit `MyList\4\{field}`
+
+3. You can override inheritance by explicitly setting `Path=` in the child section
+
+### Complete Examples: Adding to Lists vs Adding to Structs
+
+**Example 1: Adding a Property to an Item (Struct within Struct)**
 
 ```ini
 [example.uti]
-AddField0=new_list
+AddField0=item_property_struct
 
-[new_list]
-FieldType=List
-Path=
-Label=NewList
-AddField0=list_entry
-
-[list_entry]
+[item_property_struct]
 FieldType=Struct
-Path=              ; For LIST elements, Path is relative to the LIST parent
-Label=             ; Blank label required for LIST elements (STRUCTs in lists have no label)
+Path=PropertyList        ; Add struct to existing PropertyList
+Label=                   ; Blank - struct is being added to list
 TypeId=7
-2DAMEMORY0=ListIndex
-AddField0=entry_field
+AddField0=property_subtype
+AddField1=property_value
 
-[entry_field]
+[property_subtype]
+FieldType=Word
+Path=                    ; Inherits "PropertyList\{index}\"
+Label=Subtype            ; Required - field inside struct
+Value=15
+
+[property_value]
+FieldType=Int
+Path=                    ; Inherits "PropertyList\{index}\"
+Label=Value              ; Required - field inside struct
+Value=500
+```
+
+**Example 2: Adding a Nested Struct (Struct within Struct at Root Level)**
+
+```ini
+[example.uti]
+AddField0=outer_struct
+
+[outer_struct]
+FieldType=Struct
+Path=                    ; Root level
+Label=OuterContainer     ; Required - field at root level
+TypeId=100
+AddField0=inner_struct
+
+[inner_struct]
+FieldType=Struct
+Path=                    ; Inherits "OuterContainer" from parent
+Label=InnerContainer     ; Required - field inside struct
+TypeId=200
+AddField0=inner_field
+
+[inner_field]
 FieldType=Byte
-Path=              ; Inherits path from parent: "NewList\{index}\"
-Label=EntryField
+Path=                    ; Inherits "OuterContainer\InnerContainer"
+Label=Data               ; Required - field inside struct
 Value=42
 ```
 
-**Important Notes on Nested Paths:**
+**Example 3: Complex Dialog Entry (Struct in List with Multiple Nested Fields)**
 
-- When adding STRUCTs to LISTs, the path automatically includes `>>##INDEXINLIST##<<` as a sentinel (handled internally)
-- Child AddField sections with empty `Path=` inherit the full path from their parent, including the list index
-- You can override path inheritance by explicitly setting `Path=` in the child section
+```ini
+[example.dlg]
+AddField0=dialog_entry
+
+[dialog_entry]
+FieldType=Struct
+Path=EntryList           ; Add struct to EntryList
+Label=                   ; Blank - adding struct to list
+TypeId=0
+2DAMEMORY10=ListIndex    ; Store index for later cross-referencing
+AddField0=entry_text
+AddField1=entry_speaker
+AddField2=entry_replies
+
+[entry_text]
+FieldType=ExoLocString
+Path=                    ; Inherits "EntryList\{index}\"
+Label=Text               ; Required
+StrRef=StrRef50
+lang0=Welcome to my shop!
+
+[entry_speaker]
+FieldType=ResRef
+Path=                    ; Inherits "EntryList\{index}\"
+Label=Speaker            ; Required
+Value=shop_keeper
+
+[entry_replies]
+FieldType=List
+Path=                    ; Inherits "EntryList\{index}\"
+Label=RepliesList        ; Required
+AddField0=reply_struct
+
+[reply_struct]
+FieldType=Struct
+Path=                    ; Inherits "EntryList\{index}\RepliesList"
+                        ; Note: This struct is being added to the NEWLY CREATED RepliesList
+Label=                   ; Blank - adding struct to the nested list
+TypeId=0
+AddField0=reply_text_field
+
+[reply_text_field]
+FieldType=ExoLocString
+Path=                    ; Inherits "EntryList\{entry_index}\RepliesList\{reply_index}\"
+Label=Text               ; Required
+StrRef=-1
+lang0=Thank you!
+```
+
+### Overriding Path Inheritance
+
+You can explicitly set `Path=` in child sections to override automatic inheritance:
+
+```ini
+[parent]
+FieldType=Struct
+Path=OuterList
+Label=OuterStruct
+AddField0=child1
+AddField1=child2
+
+[child1]
+FieldType=Byte
+Path=                    ; Inherits "OuterList\OuterStruct"
+Label=InheritedPath
+Value=1
+
+[child2]
+FieldType=Byte
+Path=DifferentPath       ; Explicit path overrides inheritance
+Label=CustomPath
+Value=2
+```
 
 ## Field Types and Value Syntax
 
@@ -489,9 +667,18 @@ Value=2DAMEMORY10
 
 ## Nested Structures
 
-### Adding Fields to Existing Lists
+### Adding Structs to Existing Lists
 
-When adding STRUCTs to LIST fields, use blank `Label=` and set `Path=` to the LIST field name. Nested child fields automatically inherit the parent path:
+When adding a STRUCT element to an existing LIST field, you must follow specific rules:
+
+**Required Configuration:**
+
+- `FieldType=Struct` - Only structs can be list elements
+- `Label=` must be **blank** - List elements don't have labels
+- `Path=` must point to the LIST field name (e.g., `Path=RepliesList`)
+- `TypeId=` specifies the struct's Type ID (numeric, `ListIndex`, or token)
+
+**Example - Basic Struct Addition to List:**
 
 ```ini
 [example.dlg]
@@ -499,66 +686,179 @@ AddField0=new_reply_entry
 
 [new_reply_entry]
 FieldType=Struct
-Path=RepliesList            ; Target the RepliesList field
-Label=                       ; Blank label required for LIST elements
-TypeId=5
-2DAMEMORY0=ListIndex        ; Store the index where this struct is added
-AddField0=reply_text
+Path=RepliesList            ; Must point to the LIST field name
+Label=                       ; MUST be blank - list elements have no labels
+TypeId=5                     ; Struct Type ID
+AddField0=reply_text        ; Add fields INSIDE the newly-added struct
 AddField1=reply_sound
 
 [reply_text]
 FieldType=ExoLocString
-Path=                       ; Inherits "RepliesList\{index}\" from parent
-Label=Text
+Path=                       ; Empty path inherits parent's resolved path
+                        ; Parent resolves to "RepliesList\{index}" automatically
+Label=Text                   ; Required - fields inside structs have labels
 StrRef=-1
 lang0=New reply option
 
 [reply_sound]
 FieldType=ResRef
-Path=                       ; Inherits "RepliesList\{index}\" from parent
-Label=Sound
+Path=                       ; Also inherits "RepliesList\{index}"
+Label=Sound                  ; Required - fields inside structs have labels
 Value=
 ```
 
-**Path Resolution Rules:**
+**Understanding List Index Resolution:**
 
-1. **LIST elements**: `Path=` should point to the LIST field name (e.g., `Path=RepliesList`)
-2. **Nested fields**: If `Path=` is empty in a child AddField, it inherits the parent's path plus the list index
-3. **TypeId with ListIndex**: When `TypeId=ListIndex`, the Type ID is automatically set to the index where the STRUCT is inserted in the list
-4. **ListIndex token**: Use `2DAMEMORY#=ListIndex` to store the list index for later reference (e.g., for cross-referencing dialog entries)
+When you add a struct to a list, the patcher automatically determines which position (index) it occupies:
 
-### Nested STRUCT Fields
+- First struct added becomes index 0
+- Second struct added becomes index 1
+- And so on...
+
+This index is used to construct the full path for any child fields. For example, if you're adding the 3rd struct to RepliesList:
+
+- The struct itself is added to `RepliesList[2]` (0-based indexing)
+- Child fields with empty `Path=` inherit `RepliesList\2\{field_name}`
+
+**Storing and Using the List Index:**
+
+You can store the index where a struct is added for later reference:
+
+```ini
+[new_reply_entry]
+FieldType=Struct
+Path=RepliesList
+Label=
+TypeId=5
+2DAMEMORY0=ListIndex        ; Store the index (e.g., 3) in 2DAMEMORY0
+```
+
+**Using `ListIndex` for Type ID:**
+
+Some GFF structures require the Type ID to match the list index. Use `TypeId=ListIndex`:
+
+```ini
+[example.jrl]
+AddField0=journal_category
+
+[journal_category]
+FieldType=Struct
+Path=Categories
+Label=                      ; Blank - adding struct to list
+TypeId=ListIndex            ; Auto-sets Type ID to the list index where struct is added
+AddField0=category_name
+
+[category_name]
+FieldType=ExoLocString
+Path=                       ; Inherits "Categories\{index}\"
+Label=Name                  ; Required - field inside struct
+StrRef=StrRef100
+lang0=My Custom Quests
+```
+
+**Complete Example - Dialog Entry with Cross-References:**
+
+```ini
+[example.dlg]
+AddField0=new_entry
+AddField1=new_reply
+
+; Add a dialog entry
+[new_entry]
+FieldType=Struct
+Path=EntryList
+Label=                      ; Blank - adding struct to list
+TypeId=0
+2DAMEMORY5=ListIndex        ; Store entry index (e.g., 5)
+AddField0=entry_text
+
+[entry_text]
+FieldType=ExoLocString
+Path=                       ; Inherits "EntryList\{entry_index}\"
+Label=Text                  ; Required
+StrRef=-1
+lang0=Hello, traveler!
+
+; Add a reply that references the entry
+[new_reply]
+FieldType=Struct
+Path=RepliesList
+Label=                      ; Blank - adding struct to list
+TypeId=0
+2DAMEMORY6=ListIndex        ; Store reply index (e.g., 2)
+AddField0=reply_text
+AddField1=reply_entry_link
+
+[reply_text]
+FieldType=ExoLocString
+Path=                       ; Inherits "RepliesList\{reply_index}\"
+Label=Text                  ; Required
+StrRef=-1
+lang0=Thank you!
+
+[reply_entry_link]
+FieldType=DWORD
+Path=                       ; Inherits "RepliesList\{reply_index}\"
+Label=EntriesRepliesList   ; Required - field inside struct
+Value=2DAMEMORY5            ; Use stored entry index as value
+```
+
+**Key Rules Summary:**
+
+1. **Adding STRUCT to LIST**: `Label=` must be blank, `Path=` points to list name
+2. **Adding field to STRUCT**: `Label=` is required, `Path=` can be empty (inherits) or explicit
+3. **Path inheritance**: Child fields with empty `Path=` automatically inherit parent's resolved path, including list indices
+4. **List index resolution**: Happens automatically at runtime based on insertion order
+5. **TypeId=ListIndex**: Auto-sets Type ID to match the list index (used in journal categories, etc.)
+6. **2DAMEMORY#=ListIndex**: Stores the index for later use in cross-references or calculations
+
+### Adding Complete Nested Structures
+
+This example demonstrates adding a LIST field containing STRUCT elements, with fields inside those structs:
 
 ```ini
 [example.uti]
 AddField0=item_properties
 
+; First, add a new LIST field at the root level
 [item_properties]
 FieldType=List
-Path=
-Label=PropertyList
-AddField0=property_struct
+Path=                      ; Empty - root level
+Label=PropertyList         ; Required - fields have labels
+AddField0=property_struct  ; Add a struct element to the newly-created list
 
+; Add a STRUCT element to the PropertyList (list elements have no labels)
 [property_struct]
 FieldType=Struct
-Path=
-Label=
-TypeId=7
+Path=                      ; Inherits "PropertyList" from parent
+                        ; This struct will be added to the list, so Path resolves to 
+                        ; "PropertyList\{index}" where index is automatically determined
+Label=                     ; MUST be blank - adding struct to list
+TypeId=7                   ; Property struct Type ID
 AddField0=property_subtype
 AddField1=property_value
 
+; Add fields INSIDE the struct that was added to the list
 [property_subtype]
-FieldType=Byte
-Path=
-Label=Subtype
+FieldType=Word
+Path=                      ; Inherits "PropertyList\{index}\" from parent struct
+Label=Subtype              ; Required - fields inside structs have labels
 Value=8
 
 [property_value]
 FieldType=Int
-Path=
-Label=Value
+Path=                      ; Inherits "PropertyList\{index}\" from parent struct
+Label=Value                ; Required - fields inside structs have labels
 Value=123
 ```
+
+**Step-by-Step Breakdown:**
+
+1. `item_properties` creates a new LIST field named "PropertyList" at root level
+2. `property_struct` adds a STRUCT element to that list (hence blank `Label=`)
+3. `property_subtype` and `property_value` add fields inside the struct (hence required `Label=`)
+
+This pattern is common when adding new property lists, dialog entries, journal categories, and similar list-based structures.
 
 ## Special Features
 
@@ -613,33 +913,44 @@ After storing a path with `2DAMEMORY#=!FieldPath`, you can use that token as a f
 
 **Important:** When using `2DAMEMORY#=!FieldPath` in an AddField section, the stored path includes the field's label. For nested fields, the path is the full absolute path from the GFF root.
 
-### ListIndex Type ID
+### Using ListIndex for Type ID
 
-Auto-set STRUCT Type IDs to the list index:
+Some GFF structures require the STRUCT's Type ID to match its position (index) in the list. This is common in:
+
+- Journal category lists (`.jrl` files)
+- Certain dialog structures
+- Other list-based structures where Type ID corresponds to list position
+
+**Syntax:**
+
+Set `TypeId=ListIndex` (literal text, not a token) when adding a struct to a list:
 
 ```ini
 [example.jrl]
 AddField0=journal_category
+
 [journal_category]
 FieldType=Struct
 Path=Categories
-Label=
-TypeId=ListIndex
+Label=                      ; Blank - adding struct to list
+TypeId=ListIndex            ; Auto-sets Type ID to match list index
 AddField0=category_name
+
+[category_name]
+FieldType=ExoLocString
+Path=                       ; Inherits "Categories\{index}\"
+Label=Name                  ; Required - field inside struct
+StrRef=StrRef100
+lang0=My Custom Quests
 ```
 
-`ListIndex` assigns the index where the STRUCT is added.
+**How It Works:**
 
-<details>
-<summary><strong>Internal Implementation Note: <code>&gt;&gt;##INDEXINLIST##&lt;&lt;</code> Sentinel</strong> (click to show/hide)</summary>
+- When `TypeId=ListIndex` is specified, the patcher automatically determines the index where the struct is added
+- The Type ID is set to that numeric index (0, 1, 2, etc.)
+- For example, if the struct becomes the 5th element (index 4), the Type ID will be set to 4
 
-<p>
-<b>Note:</b> The following is relevant only for code internals and is not required for normal TSLPatcher usage or configuration.
-</p>
-
-When adding <code>STRUCT</code> fields programmatically, the field path automatically includes <code>&gt;&gt;##INDEXINLIST##&lt;&lt;</code> as a placeholder for the list index. This sentinel is resolved to the actual numeric index during processing.
-
-</details>
+**Note:** `TypeId=ListIndex` is different from `2DAMEMORY#=ListIndex`. The former sets the struct's Type ID, while the latter stores the index in a memory token for later use.
 
 ### ExclusiveColumn (in Nested 2DA Integration)
 
@@ -651,8 +962,13 @@ GFFList does not support 2DA-style ExclusiveColumn.
 
 - **Case sensitivity**: Field names are case-sensitive. `Comments` ≠ `comments`. Use a GFF viewer to copy labels exactly.
 - **List indices**: Lists start at 0. The first element is `\0\`, second is `\1\`, etc.
-- **Blank labels**: `Label=` blank is only valid when `FieldType=Struct` and adding that struct to a LIST. All other field types require a label.
+- **Blank labels**: `Label=` blank is **only** valid when `FieldType=Struct` and adding that struct **to a LIST**. All other field types require a label, including fields added **inside** structs that are themselves in lists.
+- **Adding to list vs adding to struct**: Confusing these two operations is a common mistake:
+  - Adding STRUCT to LIST: `Label=` blank, `Path=` points to list name
+  - Adding field to STRUCT: `Label=` required, `Path=` can be empty (inherits)
+- **Path inheritance confusion**: Remember that when adding a struct to a list, child fields with empty `Path=` inherit the resolved path including the list index. You don't need to (and shouldn't) manually specify the index.
 - **Container fields**: Don't assign `Value=` to `Struct` or `List` fields—they are containers. Set values in their child fields instead.
+- **List index resolution**: The index where a struct is added is automatically determined at runtime. You cannot manually set or predict the exact index ahead of time if other mods might add structs to the same list.
 
 ### Localized String Syntax
 

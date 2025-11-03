@@ -1,4 +1,5 @@
 # Using HoloPatcher: Installation and Reversion
+
 HoloPatcher aims to offer a user experience identical to TSLPatcher. Follow these steps for a smooth mod installation:
 
 **Select Mod Folder:** Direct HoloPatcher to the mod folder containing the 'tslpatchdata' folder.
@@ -7,6 +8,7 @@ HoloPatcher aims to offer a user experience identical to TSLPatcher. Follow thes
 After configuring, click 'install' to initiate the patching process.
 
 ## Reverting Mod Installations
+
 To undo the modifications made by a recent mod installation:
 
 **Navigate to Tools -> Uninstall Mod/Restore Backup from the top menu.** This action restores your game files to their state just before the latest mod installation, effectively undoing all recent changes.
@@ -20,8 +22,8 @@ Do not reinstall the same mod using the same option without first reverting prev
 The first execution removes the modifications from the most recent (second) installation, reverting files to their state after the first (interrupted) installation.
 The second execution then removes the remaining modifications, fully reverting your game files to their original state before any installation attempts.
 
-
 ## Installing Mods on iOS Devices
+
 For iOS installations, it's critical to ensure that all KotOR file names are in lowercase. If file names retain uppercase characters, the game will crash immediately after tapping the 'play' button on the main menu.
 
 To prevent this issue, HoloPatcher includes a specific utility designed to address iOS's case sensitivity:
