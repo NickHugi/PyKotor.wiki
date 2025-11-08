@@ -16,7 +16,7 @@ This is a simple GUI interface to HoloPatcher. What you'll find here:
 
 The main purpose of this giant script is to run this function and ensure a streamlined user experience. All boils down to these two lines of code:
 
-```
+```python
 # Construct the installer class instance object
 installer = ModInstaller(namespace_mod_path, self.gamepaths.get(), ini_file_path, self.logger)
 # Start the install
@@ -60,7 +60,7 @@ The patch routine will execute all loaded [changes.ini](https://github.com/NickH
 
 The following is the patchlist order of operations (earliest executed to last-executed)
 
-```
+```python
 patches_list: list[PatcherModifications] = [
     *config.install_list,  # Note: TSLPatcher executes [InstallList] after [TLKList]
     *self.get_tlk_patches(config),
@@ -113,7 +113,7 @@ HoloPatcher is _finally_ ready to start applying the patches and modifying the i
 
 **Step 5. Handle `!OverrideType`**: A widely unknown TSLPatcher feature is configurable nature of override handling. If a file is being installed into a capsule, and that file already exists in Override, there are 3 actions that the patcher can be configured with:
 
-```
+```python
 class OverrideType:
     """Possible actions for how the patcher should behave when patching a file to a ERF/MOD/RIM while that filename already exists in the Override folder."""
 
